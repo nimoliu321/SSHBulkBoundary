@@ -6,7 +6,7 @@ New-Item -ItemType Directory -Force -Path dist | Out-Null
 # 1. Generate double-blind anonymized paper (for CPP / ITP review)
 $paperTex = Get-Content -Raw -Encoding UTF8 "paper\paper.tex"
 $anonTex = $paperTex `
-  -replace '\\textit\{Nimo Liu\}\\thanks\{[^}]*\}', '\textit{Anonymous Author(s)}\thanks{Double-blind review version.}' `
+  -replace '\\textit\{Nimo Liu\}\\thanks\{(?:[^{}]|\{[^{}]*\})*\}', '\textit{Anonymous Author(s)}\thanks{Double-blind review version.}' `
   -replace 'https://github\.com/nimoliu321/SSHBulkBoundary', 'https://anonymous.4open.science/r/SSHBulkBoundary-XXXX' `
   -replace 'https://doi\.org/10\.5281/zenodo\.25578140', 'https://doi.org/10.5281/zenodo.XXXXXXX' `
   -replace '10\.5281/zenodo\.25578140', '10.5281/zenodo.XXXXXXX' `

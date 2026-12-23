@@ -111,6 +111,42 @@ theorem blochHamiltonian_sq (v w : ℂ) (k : ℝ) :
   push_cast
   rfl
 
+/-- **Real-Space-to-Bloch Plane-Wave Relation**: Applying the real-space uniform SSH
+tight-binding stencil to a Bloch plane wave $\psi_{k, u}(n) = e^{ikn} u$ ($u \in \mathbb{C}^2$)
+at any interior unit cell $n \ge 1$ reproduces $e^{ikn}\, (H_{v,w}(k)\, u)$ identically. -/
+theorem bloch_plane_wave_relation (v w : ℂ) (k : ℝ) (u : Fin 2 → ℂ) (n : ℕ) :
+    let ψ : ℕ → Fin 2 → ℂ := fun m s => Complex.exp (Complex.I * k * m) * u s
+    (v * ψ (n + 1) 1 + star w * ψ n 1 =
+      Complex.exp (Complex.I * k * (n + 1 : ℕ)) * (blochHamiltonian v w k).mulVec u 0) ∧
+    (star v * ψ (n + 1) 0 + w * ψ (n + 2) 0 =
+      Complex.exp (Complex.I * k * (n + 1 : ℕ)) * (blochHamiltonian v w k).mulVec u 1) := by
+  dsimp only
+  rw [blochHamiltonian_eq_offDiag]
+  simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero,
+    Matrix.cons_val_one, zero_mul, zero_add, add_zero, blochOffDiag]
+  have hprev : Complex.exp (Complex.I * (k : ℂ) * (n : ℕ)) =
+      Complex.exp (Complex.I * (k : ℂ) * ((n + 1 : ℕ) : ℂ)) * Complex.exp (-Complex.I * (k : ℂ)) := by
+    rw [← Complex.exp_add]
+    congr 1
+    push_cast
+    ring
+  have hnext : Complex.exp (Complex.I * (k : ℂ) * ((n + 2 : ℕ) : ℂ)) =
+      Complex.exp (Complex.I * (k : ℂ) * ((n + 1 : ℕ) : ℂ)) * Complex.exp (Complex.I * (k : ℂ)) := by
+    rw [← Complex.exp_add]
+    congr 1
+    push_cast
+    ring
+  have hconj : star (Complex.exp (-Complex.I * (k : ℂ))) = Complex.exp (Complex.I * (k : ℂ)) := by
+    change (starRingEnd ℂ) (Complex.exp (-Complex.I * (k : ℂ))) = _
+    rw [← Complex.exp_conj]
+    congr 1
+    simp [Complex.conj_ofReal]
+  constructor
+  · rw [hprev]
+    ring
+  · rw [hnext, star_add, star_mul', star_star, hconj]
+    ring
+
 /-! ### Spectral Gap for $|v| \neq |w|$ -/
 
 lemma norm_exp_neg_I_mul (k : ℝ) : ‖Complex.exp (-Complex.I * (k : ℂ))‖ = 1 := by

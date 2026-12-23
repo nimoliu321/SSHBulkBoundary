@@ -113,6 +113,13 @@ For arbitrary bounded hopping sequences $v, w : \mathbb{N} \to \mathbb{C}$:
 \end{enumerate}
 \end{theorem}
 
+\begin{proposition}[Infinite-Dimensional $\ell^2$ Operator Gap Estimates]\label{prop:l2_gap}
+\lean{SSHBulkBoundary.sshHamiltonian_trivial_norm_ge, SSHBulkBoundary.sshHamiltonian_trivial_spectral_gap, SSHBulkBoundary.sshHamiltonian_bulk_gap_of_ampA_zero}
+\uses{def:ssh_hamiltonian}
+\leanok
+For all $v, w \in \mathbb{C}$ and $\psi \in \mathcal{H}$, $(|v| - |w|)\|\psi\| \le \|H_{v,w}\psi\|$ (so every $\ell^2$-eigenvalue satisfies $|E| \ge |v| - |w|$), and whenever $\psi_A(0) = 0$, $\bigl||v| - |w|\bigr|\|\psi\| \le \|H_{v,w}\psi\|$.
+\end{proposition}
+
 % ============================================================================
 \section{Milestone 2: Bulk Theory and Topological Invariant (Winding Number)}
 % ============================================================================
@@ -136,15 +143,16 @@ For $v, w \in \mathbb{C}$ and quasimomentum $k \in \mathbb{R}$, define the off-d
 \]
 \end{definition}
 
-\begin{proposition}[Bulk Chiral Symmetry and Spectral Gap]\label{prop:spectral_gap}
-\lean{SSHBulkBoundary.blochHamiltonian_chiral, SSHBulkBoundary.blochHamiltonian_sq, SSHBulkBoundary.spectral_gap_pos}
+\begin{proposition}[Bulk Chiral Symmetry, Plane-Wave Relation, and Matrix Gap]\label{prop:spectral_gap}
+\lean{SSHBulkBoundary.bloch_plane_wave_relation, SSHBulkBoundary.blochHamiltonian_chiral, SSHBulkBoundary.blochHamiltonian_sq, SSHBulkBoundary.spectral_gap_pos}
 \uses{def:bloch_hamiltonian, lem:pauli_identities}
 \leanok
 For every $k \in \mathbb{R}$:
 \begin{enumerate}
+  \item Applying the uniform real-space hopping stencil to $\psi_{k,u}(m) = e^{ikm}u$ at any interior cell $n+1 \ge 1$ reproduces $e^{ik(n+1)}(H_{v,w}(k)u)$.
   \item $\sigma_z H_{v,w}(k) \sigma_z = -H_{v,w}(k)$.
   \item $H_{v,w}(k)^2 = \|\mathbf{d}(k)\|^2 I_2 = |h_{v,w}(k)|^2 I_2$.
-  \item If $|v| \neq |w|$, then the system has an open spectral gap:
+  \item If $|v| \neq |w|$, then the $2\times 2$ Bloch matrix has an open spectral gap:
   \[
     \|\mathbf{d}(k)\| = |h_{v,w}(k)| \ge \bigl||v| - |w|\bigr| > 0 \qquad \forall k \in \mathbb{R}.
   \]
@@ -257,7 +265,7 @@ Moreover, every zero mode has positive chirality ($\Gamma \psi = +\psi$), so the
 \end{theorem}
 
 \begin{theorem}[Exact Stability Criterion under Chiral-Symmetric Disorder]\label{thm:disorder_criterion}
-\lean{SSHBulkBoundary.disordered_ker_finrank_eq_one, SSHBulkBoundary.disordered_ker_finrank_eq_zero}
+\lean{SSHBulkBoundary.disordered_ker_finrank_eq_one, SSHBulkBoundary.disordered_ker_finrank_eq_zero, SSHBulkBoundary.Examples.counterexample_two_zero_modes}
 \uses{lem:kernel_recurrence, thm:chiral_symmetry}
 \leanok
 Let $v, w : \mathbb{N} \to \mathbb{C}$ be bounded hopping sequences with $w_n \neq 0$ for all $n \in \mathbb{N}$, and define the cumulative hopping ratio
@@ -265,7 +273,7 @@ Let $v, w : \mathbb{N} \to \mathbb{C}$ be bounded hopping sequences with $w_n \n
   P_n \coloneqq \prod_{j=0}^{n-1} \left(-\frac{\overline{v_j}}{w_j}\right).
 \]
 \begin{enumerate}
-  \item If $\sum_{n=0}^\infty |P_n|^2 < \infty$ and $\lim_{k\to\infty} \prod_{j=n+1}^{n+k} |v_j/w_j| = 0$ for every $n$ (or if $v_n \neq 0$ for all $n$), then $\dim_{\mathbb{C}}(\ker H_{v,w}) = 1$, spanned by the $A$-sublattice-polarized zero mode $\psi_{0,A}(n) = P_n$, $\psi_{0,B}(n) = 0$.
+  \item Assume that every $\psi \in \ker H_{v,w}$ satisfies $\psi_B \equiv 0$ (guaranteed whenever $v_n \neq 0$ for all $n$, or whenever $\lim_{k\to\infty} \prod_{j=n+1}^{n+k} |v_j/w_j| = 0$ for every $n$). If $\sum_{n=0}^\infty |P_n|^2 < \infty$, then $\dim_{\mathbb{C}}(\ker H_{v,w}) = 1$, spanned by the $A$-sublattice-polarized zero mode $\psi_{0,A}(n) = P_n$, $\psi_{0,B}(n) = 0$. (Without the $\psi_B \equiv 0$ / $v_n \neq 0$ hypothesis, the counterexample $v_0 = 0$, $v_{n \ge 1} = 2$, $w_n = 1$ has $\sum_n |P_n|^2 = 1 < \infty$ yet two linearly independent zero modes.)
   \item If $\sum_{n=0}^\infty |P_n|^2 = \infty$ and $v_n \neq 0$ for all $n$, then $\dim_{\mathbb{C}}(\ker H_{v,w}) = 0$.
 \end{enumerate}
 \end{theorem}

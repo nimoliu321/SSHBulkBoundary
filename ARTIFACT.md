@@ -21,7 +21,7 @@ lake env lean scripts/axiom_audit.lean
 ```
 
 Expected output of step 4 ends with:
-`Axiom audit PASSED for all 31 headline theorems.`
+`Axiom audit PASSED for all 36 headline theorems.`
 
 ## 2. Paper-to-Lean 4 Theorem Mapping
 
@@ -31,7 +31,8 @@ Expected output of step 4 ends with:
 | Theorem 3.2(1) (Self-adjointness) | `SSHBulkBoundary.disorderedHamiltonian_isSymmetric` | `SSHBulkBoundary/Basic.lean` |
 | Theorem 3.2(2–3) (Chiral symmetry) | `SSHBulkBoundary.chiralOp_sq`, `chiral_anticommute`, `chiral_conjugation` | `SSHBulkBoundary/Basic.lean` |
 | Theorem 3.2(4) (Spectral symmetry) | `SSHBulkBoundary.spectral_symmetry` | `SSHBulkBoundary/Basic.lean` |
-| Proposition 4.1 (Bloch $H(k)$ & gap) | `SSHBulkBoundary.blochHamiltonian_chiral`, `blochHamiltonian_sq`, `spectral_gap_pos` | `SSHBulkBoundary/Bulk.lean` |
+| Proposition 3.3 ($\ell^2$ operator gap) | `SSHBulkBoundary.sshHamiltonian_trivial_norm_ge`, `sshHamiltonian_trivial_spectral_gap`, `sshHamiltonian_bulk_gap_of_ampA_zero` | `SSHBulkBoundary/Basic.lean` |
+| Proposition 4.1 (Bloch wave & matrix gap) | `SSHBulkBoundary.bloch_plane_wave_relation`, `blochHamiltonian_chiral`, `blochHamiltonian_sq`, `spectral_gap_pos` | `SSHBulkBoundary/Bulk.lean` |
 | Definition 4.2 (Winding number) | `SSHBulkBoundary.windingIntegral`, `windingNumber` | `SSHBulkBoundary/Bulk.lean` |
 | Theorem 4.3(1) (Circle integral) | `SSHBulkBoundary.star_windingIntegral_eq_circleIntegral` | `SSHBulkBoundary/Bulk.lean` |
 | Theorem 4.3(2) ($\nu \in \{0, 1\}$) | `SSHBulkBoundary.windingNumber_of_lt`, `windingNumber_of_gt` | `SSHBulkBoundary/Bulk.lean` |
@@ -46,4 +47,4 @@ Expected output of step 4 ends with:
 | Theorem 7.2(1) (Hybridization coupling) | `SSHBulkBoundary.norm_hybridization_coupling` | `SSHBulkBoundary/FiniteChain.lean` |
 | Theorem 7.2(2) ($0 < E_0 \le |w| e^{-L/\xi}$) | `SSHBulkBoundary.exists_hybridized_eigenpair_exp_small` | `SSHBulkBoundary/FiniteChain.lean` |
 | Theorem 7.2(3) (Finite trivial gap) | `SSHBulkBoundary.finite_trivial_norm_ge`, `finite_trivial_spectral_gap` | `SSHBulkBoundary/FiniteChain.lean` |
-| Section 8 (Non-vacuity witnesses) | `SSHBulkBoundary.Examples.alternatingDisorder_finrank_eq_one` and `example`s | `SSHBulkBoundary/Examples.lean` |
+| Remark 6.3 / Section 8 (Witnesses & counterexample) | `SSHBulkBoundary.Examples.alternatingDisorder_finrank_eq_one`, `counterexample_two_zero_modes`, and `example`s | `SSHBulkBoundary/Examples.lean` |

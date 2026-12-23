@@ -21,8 +21,12 @@ private def headlineTheorems : List Name :=
   , ``SSHBulkBoundary.chiral_anticommute
   , ``SSHBulkBoundary.chiral_conjugation
   , ``SSHBulkBoundary.spectral_symmetry
+  , ``SSHBulkBoundary.sshHamiltonian_trivial_norm_ge
+  , ``SSHBulkBoundary.sshHamiltonian_trivial_spectral_gap
+  , ``SSHBulkBoundary.sshHamiltonian_bulk_gap_of_ampA_zero
   , ``SSHBulkBoundary.blochHamiltonian_chiral
   , ``SSHBulkBoundary.blochHamiltonian_sq
+  , ``SSHBulkBoundary.bloch_plane_wave_relation
   , ``SSHBulkBoundary.spectral_gap_pos
   , ``SSHBulkBoundary.star_windingIntegral_eq_circleIntegral
   , ``SSHBulkBoundary.windingNumber_of_lt
@@ -48,6 +52,7 @@ private def headlineTheorems : List Name :=
   , ``SSHBulkBoundary.exists_hybridized_eigenpair_exp_small
   , ``SSHBulkBoundary.finite_trivial_spectral_gap
   , ``SSHBulkBoundary.Examples.alternatingDisorder_finrank_eq_one
+  , ``SSHBulkBoundary.Examples.counterexample_two_zero_modes
   ]
 
 #eval show CoreM Unit from do

@@ -99,7 +99,7 @@
 \title{\textbf{Machine-Checked Bulk-Boundary Correspondence,\\Disorder Stability, and Finite-Size Hybridization\\for the 1D Su--Schrieffer--Heeger Model in Lean~4}}
 
 \author{
-  \textit{Anonymous Author(s)}\thanks{Double-blind review version.}, \texttt{cond-mat.mes-hall}); prepared for integration into \texttt{leanprover-community/physlib}.}
+  \textit{Anonymous Author(s)}\thanks{Double-blind review version.}
 }
 \date{\today}
 
@@ -107,7 +107,7 @@
 \maketitle
 
 \begin{abstract}
-We present a complete, machine-checked, AI-assisted formalization in Lean~4 (built on Mathlib4 \texttt{v4.37.1} using Gemini Neon at High effort, aligned with \nolinkurl{leanprover-community/physlib}) of the topological phase structure and bulk-boundary correspondence of the one-dimensional Su--Schrieffer--Heeger (SSH) tight-binding model. While quantum information theory has recently attracted substantial formalization activity in interactive theorem provers, topological condensed matter physics has remained largely unverified. Our library, \texttt{SSHBulkBoundary} ($\approx 2{,}600$ lines of Lean~4, 139 proved lemmas and theorems plus concrete non-vacuity witnesses, zero \texttt{sorry}s, and relying solely on the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), establishes five core results: (1)~boundedness, self-adjointness, chiral symmetry $\Gamma H \Gamma = -H$, and spectral symmetry ($E \leftrightarrow -E$) of the half-infinite SSH Hamiltonian on $\ell^2(\N, \C^2)$ with arbitrary bounded complex site-dependent hoppings; (2)~existence of an open bulk spectral gap for $\lvert v\rvert \neq \lvert w\rvert$ and a non-circular complex-analytic evaluation of the contour-integral winding number $\nu(v, w) \in \{0, 1\}$ via Mathlib's Cauchy integral formula and Cauchy--Goursat theorem; (3)~exact classification of boundary zero modes on $\ell^2(\N, \C^2)$, yielding the bulk-boundary correspondence $\dim_{\C}(\ker H_{v,w}) = \nu(v, w)$ and its chiral-index refinement; (4)~exact, uniform, perturbative, and logarithmic-average (Lyapunov-exponent) stability of the edge zero mode under arbitrary bounded chiral-symmetric disorder; and (5)~for finite open chains of length $L$, the kernel dichotomy ($\dim \ker H_L = 2$ at $v = 0$ vs.\ $\ker H_L = \{0\}$ for $v \neq 0$), the exact hybridization coupling $\lvert\braket{\hat\psi_R}{H_L \hat\psi_L}\rvert$, a spectral-theorem proof of an exact chiral eigenpair $\pm E_0$ with $0 < E_0 \le \lvert w\rvert e^{-L/\xi}$, and a uniform trivial-phase gap $\lvert E\rvert \ge \lvert v\rvert - \lvert w\rvert$ excluding mid-gap states for all $L$.
+We present a complete, machine-checked, AI-assisted formalization in Lean~4 (built on Mathlib4 \texttt{v4.37.1} using Gemini Neon at High effort, aligned with \nolinkurl{leanprover-community/physlib}) of the topological phase structure and bulk-boundary correspondence of the one-dimensional Su--Schrieffer--Heeger (SSH) tight-binding model. While quantum information theory has recently attracted substantial formalization activity in interactive theorem provers, topological condensed matter physics has remained largely unverified. Our library, \texttt{SSHBulkBoundary} (2,902 lines of Lean~4, 156 public lemmas and theorems---181 including private helpers---plus concrete non-vacuity and sharpness witnesses, zero \texttt{sorry}s, and relying solely on the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), establishes five core results: (1)~boundedness, self-adjointness, chiral symmetry $\Gamma H \Gamma = -H$, spectral symmetry ($E \leftrightarrow -E$), and infinite-dimensional $\ell^2$ operator norm lower bounds for the half-infinite SSH Hamiltonian on $\ell^2(\N, \C^2)$ with arbitrary bounded complex site-dependent hoppings; (2)~the Bloch plane-wave relation linking the real-space stencil to $H(k)$, an open bulk matrix spectral gap for $\lvert v\rvert \neq \lvert w\rvert$, and a non-circular complex-analytic evaluation of the contour-integral winding number $\nu(v, w) \in \{0, 1\}$ via Mathlib's Cauchy integral formula and Cauchy--Goursat theorem; (3)~exact classification of boundary zero modes on $\ell^2(\N, \C^2)$, yielding the bulk-boundary correspondence $\dim_{\C}(\ker H_{v,w}) = \nu(v, w)$ and its chiral-index refinement; (4)~exact (under $\psi_B \equiv 0$, e.g.\ $v_n \neq 0$), uniform, perturbative, and logarithmic-average (Lyapunov-exponent) stability of the edge zero mode under arbitrary bounded chiral-symmetric disorder, together with a machine-verified counterexample showing sharpness when $v_0 = 0$; and (5)~for finite open chains of length $L$, the kernel dichotomy ($\dim \ker H_L = 2$ at $v = 0$ vs.\ $\ker H_L = \{0\}$ for $v \neq 0$), the exact hybridization coupling $\lvert\braket{\hat\psi_R}{H_L \hat\psi_L}\rvert$, a spectral-theorem proof of an exact chiral eigenpair $\pm E_0$ with strict positivity and exponential upper bound $0 < E_0 \le \lvert w\rvert e^{-L/\xi}$, and a uniform trivial-phase gap $\lvert E\rvert \ge \lvert v\rvert - \lvert w\rvert$ excluding mid-gap states for all $L$.
 \end{abstract}
 
 \noindent\textbf{Keywords:} Interactive Theorem Proving, AI-Assisted Proof, Lean~4, Mathlib4, Physlib, Topological Insulators, Su--Schrieffer--Heeger Model, Bulk-Boundary Correspondence, Chiral Symmetry, Disorder Stability.
@@ -144,21 +144,21 @@ Table~\ref{tab:modules} summarizes the module architecture and verified codebase
 \begin{table}[t]
 \centering
 \small
-\caption{Structure and verification metrics of the \texttt{SSHBulkBoundary} Lean~4 library (Lean/Mathlib \texttt{v4.37.1}, 0~\texttt{sorry}s, 0~custom axioms).}
+\caption{Structure and verification metrics of the \texttt{SSHBulkBoundary} Lean~4 library (Lean/Mathlib \texttt{v4.37.1}, 0~\texttt{sorry}s, 0~custom axioms). Column \textbf{Thms} reports public lemmas/theorems (with total including private helpers in parentheses).}
 \label{tab:modules}
 \begin{tabularx}{\textwidth}{@{}lrrr>{\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{Module} & \textbf{LOC} & \textbf{Defs} & \textbf{Thms} & \textbf{Core Formalized Content} \\
 \midrule
-\texttt{Basic.lean}           & 630 & 16 & 46 & $\ell^2(\N,\C^2)$, Pauli matrices, $H_{v,w}$, self-adjointness, $\Gamma H\Gamma = -H$ \\
-\texttt{Bulk.lean}            & 330 &  6 & 24 & $H(k)=\mathbf{d}(k)\cdot\boldsymbol{\sigma}$, bulk gap, Cauchy-integral $\nu(v,w)\in\{0,1\}$ \\
-\texttt{Boundary.lean}        & 369 &  4 & 22 & Kernel recurrences, $\ket{\hat\psi_0}$, decay length $\xi$, $\dim\ker H \in \{0,1\}$ \\
-\texttt{BulkBoundary.lean}    & 369 &  1 & 17 & Bulk-boundary correspondence, chiral index, uniform \& Lyapunov disorder stability \\
-\texttt{FiniteChain.lean}     & 792 &  8 & 29 & Open chain $H_L$, exact coupling, $0 < E_0 \le \lvert w\rvert e^{-L/\xi}$, trivial gap \\
-\texttt{Examples.lean}        & 111 &  1 &  2 & Non-vacuity witnesses (clean phases, alternating strong disorder, $L=10$ chain) \\
-\texttt{SSHBulkBoundary.lean} &   6 &  0 &  0 & Root umbrella import \\
+\texttt{Basic.lean}           & 793 & 16 & 55 (71) & $\ell^2(\N,\C^2)$, Pauli matrices, $H_{v,w}$, self-adjointness, $\Gamma H\Gamma = -H$, $\ell^2$ gap \\
+\texttt{Bulk.lean}            & 366 &  6 & 23 (25) & $H(k)=\mathbf{d}(k)\cdot\boldsymbol{\sigma}$, Bloch wave link, gap, Cauchy $\nu(v,w)\in\{0,1\}$ \\
+\texttt{Boundary.lean}        & 369 &  4 & 23 (25) & Kernel recurrences, $\ket{\hat\psi_0}$, decay length $\xi$, $\dim\ker H \in \{0,1\}$ \\
+\texttt{BulkBoundary.lean}    & 369 &  1 & 17 (19) & Bulk-boundary, chiral index, uniform \& Lyapunov disorder stability \\
+\texttt{FiniteChain.lean}     & 793 &  8 & 36 (38) & Open chain $H_L$, exact coupling, $0 < E_0 \le \lvert w\rvert e^{-L/\xi}$, trivial gap \\
+\texttt{Examples.lean}        & 206 &  2 &  2 (3)  & Non-vacuity witnesses, alternating disorder, $v_0=0$ counterexample \\
+\texttt{SSHBulkBoundary.lean} &   6 &  0 &  0 (0)  & Root umbrella import \\
 \midrule
-\textbf{Total}                & \textbf{2,607} & \textbf{36} & \textbf{140} & \textbf{CI-verified \texttt{lake build} \& automated axiom audit} \\
+\textbf{Total}                & \textbf{2,902} & \textbf{37} & \textbf{156 (181)} & \textbf{CI-verified \texttt{lake build} \& 36-theorem axiom audit} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -231,6 +231,17 @@ Let $\Gamma : \Hspace \to_L \Hspace$ (\leanid{chiralOp}) be the sublattice opera
 Self-adjointness expands $\braket{H_{v,w}\phi}{\psi}$ via \texttt{lp.inner\_eq\_tsum} into four complex series; absolute summability of each product follows from the AM--GM inequality $\lvert a_n b_n\rvert \le \frac{1}{2}(\lvert a_n\rvert^2 + \lvert b_n\rvert^2)$ and uniform boundedness of $v_n, w_n$. Applying \leanid{Summable.tsum_eq_zero_add} aligns the shifted intercell sums. Chiral anticommutation holds sitewise because $H_{v,w}$ connects exclusively $A$-sites to $B$-sites.
 \end{proof}
 
+Beyond the $2\times 2$ Bloch matrix gap proved in Section~\ref{sec:bulk}, decomposing the uniform half-infinite operator $H_{v,w} = V + W$ into intracell hopping ($\lVert V\psi\rVert = \lvert v\rvert\lVert\psi\rVert$) and intercell hopping ($\lVert W\psi\rVert \le \lvert w\rvert\lVert\psi\rVert$, with equality when $\psi_A(0) = 0$) yields direct infinite-dimensional $\ell^2$ operator lower bounds:
+
+\begin{proposition}[Infinite-Dimensional $\ell^2$ Operator Gap Estimates]
+\label{prop:l2_gap}
+For all $v, w \in \C$ and $\psi \in \Hspace = \ell^2(\N, \C^2)$:
+\begin{enumerate}
+  \item $(\lvert v\rvert - \lvert w\rvert)\lVert\psi\rVert \le \lVert H_{v,w}\psi\rVert$ (\leanid{sshHamiltonian_trivial_norm_ge}). Hence every eigenvalue $E$ of the $\ell^2$ operator $H_{v,w}$ satisfies $\lvert E\rvert \ge \lvert v\rvert - \lvert w\rvert$ (\leanid{sshHamiltonian_trivial_spectral_gap}), which is strictly positive in the trivial phase $\lvert v\rvert > \lvert w\rvert$.
+  \item Whenever $\psi_A(0) = 0$, $\bigl\lvert\lvert v\rvert - \lvert w\rvert\bigr\rvert\lVert\psi\rVert \le \lVert H_{v,w}\psi\rVert$ (\leanid{sshHamiltonian_bulk_gap_of_ampA_zero}), giving a uniform $\ell^2$ bulk gap in both phases away from the boundary site $(0, A)$.
+\end{enumerate}
+\end{proposition}
+
 % ============================================================================
 \section{Bulk Theory, Spectral Gap, and Complex-Analytic Winding Number}
 \label{sec:bulk}
@@ -246,12 +257,13 @@ which for real $v, w \in \R$ reduces to $h_{v,w}(k) = v + w e^{-ik}$ (\leanid{bl
   = \begin{pmatrix} 0 & h_{v,w}(k) \\ \overline{h_{v,w}(k)} & 0 \end{pmatrix}.
 \]
 
-\begin{proposition}[Bulk Chiral Symmetry and Open Spectral Gap]
+\begin{proposition}[Bulk Chiral Symmetry, Plane-Wave Relation, and Matrix Gap]
 \label{prop:bulk_gap}
 For all $v, w \in \C$ and $k \in \R$:
 \begin{enumerate}
+  \item \emph{Real-space Bloch plane-wave relation (\leanid{bloch_plane_wave_relation}):} Applying the uniform real-space hopping stencil~\eqref{eq:HA}--\eqref{eq:HB} to a plane wave $\psi_{k, u}(m) = e^{ikm} u$ ($u \in \C^2$) at any interior unit cell $n + 1 \ge 1$ reproduces $e^{ik(n+1)}\bigl(H_{v,w}(k)\,u\bigr)$ identically.
   \item $\sigma_z H_{v,w}(k) \sigma_z = -H_{v,w}(k)$ (\leanid{blochHamiltonian_chiral}), and $H_{v,w}(k)^2 = \lVert\mathbf{d}(k)\rVert^2 I_2 = \lvert h_{v,w}(k)\rvert^2 I_2$ (\leanid{blochHamiltonian_sq}).
-  \item $\lvert h_{v,w}(k)\rvert \ge \bigl\lvert\lvert v\rvert - \lvert w\rvert\bigr\rvert$ (\leanid{norm_blochOffDiag_ge}). Hence whenever $\lvert v\rvert \neq \lvert w\rvert$, the bulk bands $E_\pm(k) = \pm\lVert\mathbf{d}(k)\rVert$ are separated by a strictly positive uniform gap (\leanid{spectral_gap_pos}, \leanid{dVecNormSq_pos}).
+  \item $\lvert h_{v,w}(k)\rvert \ge \bigl\lvert\lvert v\rvert - \lvert w\rvert\bigr\rvert$ (\leanid{norm_blochOffDiag_ge}). Hence whenever $\lvert v\rvert \neq \lvert w\rvert$, the bulk bands $E_\pm(k) = \pm\lVert\mathbf{d}(k)\rVert$ of the $2 \times 2$ Bloch matrix are separated by a strictly positive uniform gap (\leanid{spectral_gap_pos}, \leanid{dVecNormSq_pos}).
 \end{enumerate}
 \end{proposition}
 
@@ -345,6 +357,10 @@ theorem bulk_boundary_correspondence {v w : ℂ} (hne : ‖v‖ ≠ ‖w‖) :
   · rw [finrank_ker_of_gt hgt, windingNumber_of_gt hgt]; rfl
 \end{lstlisting}
 
+\begin{remark}[Scope of the Bulk-Boundary Proof]
+While Proposition~\ref{prop:bulk_gap}(1) formally links the real-space uniform hopping stencil to $H_{v,w}(k)$ on interior Bloch plane waves, Theorem~\ref{thm:bbc} itself establishes the equality $\dim_{\C}(\ker H_{v,w}) = \nu(v, w)$ by evaluating the boundary kernel dimension and the bulk Cauchy winding integral independently in each gapped phase ($\lvert v\rvert < \lvert w\rvert$ and $\lvert v\rvert > \lvert w\rvert$) rather than via a general Toeplitz/Fredholm index theorem (cf.~\cite{ChenChiou2020,Prodan2016}).
+\end{remark}
+
 % ============================================================================
 \section{Robustness under Arbitrary Chiral-Symmetric Disorder}
 \label{sec:disorder}
@@ -377,10 +393,10 @@ Taking $k \to \infty$ gives $\lvert w_n\rvert\,\lvert\psi_B(n)\rvert = 0$, and $
 \label{thm:disorder}
 Let $v, w : \N \to \C$ be bounded hopping sequences with $w_n \neq 0$ for all $n \in \N$, and let $P_n = \prod_{j=0}^{n-1}(-\overline{v_j}/w_j)$.
 \begin{enumerate}
-  \item \emph{Exact $\ell^2$ criterion (\leanid{disordered_ker_finrank_eq_one}, \leanid{disordered_ker_finrank_eq_zero}):}
-  If $\sum_{n=0}^\infty \lvert P_n\rvert^2 < \infty$ and every zero mode satisfies $\psi_B \equiv 0$ (guaranteed by Lemma~\ref{lem:backward_vanishing}), then $\ker H_{v,w} = \operatorname{span}_{\C}\{\psi_0^{\mathrm{dis}}\}$ has dimension~$1$, where $\psi_{0,A}^{\mathrm{dis}}(n) = P_n$, $\psi_{0,B}^{\mathrm{dis}}(n) = 0$, and $\Gamma \psi_0^{\mathrm{dis}} = +\psi_0^{\mathrm{dis}}$. Conversely, if $v_n \neq 0$ for all $n$ and $\sum_{n=0}^\infty \lvert P_n\rvert^2 = \infty$, then $\dim_{\C}(\ker H_{v,w}) = 0$.
+  \item \emph{Exact $\ell^2$ criterion under $B$-sublattice vanishing (\leanid{disordered_ker_finrank_eq_one}, \leanid{disordered_ker_finrank_eq_zero}):}
+  Assume that every $\psi \in \ker H_{v,w}$ satisfies $\psi_B \equiv 0$---for instance, whenever $v_n \neq 0$ for all $n \in \N$, or whenever the backward-decay hypothesis of Lemma~\ref{lem:backward_vanishing} holds. If $\sum_{n=0}^\infty \lvert P_n\rvert^2 < \infty$, then $\ker H_{v,w} = \operatorname{span}_{\C}\{\psi_0^{\mathrm{dis}}\}$ has dimension~$1$, where $\psi_{0,A}^{\mathrm{dis}}(n) = P_n$, $\psi_{0,B}^{\mathrm{dis}}(n) = 0$, and $\Gamma \psi_0^{\mathrm{dis}} = +\psi_0^{\mathrm{dis}}$. Conversely, if $v_n \neq 0$ for all $n$ and $\sum_{n=0}^\infty \lvert P_n\rvert^2 = \infty$, then $\dim_{\C}(\ker H_{v,w}) = 0$.
   \item \emph{Uniform and perturbative disorder stability (\leanid{disorder_stability_uniform}, \leanid{disorder_stability_perturbation}):}
-  If there exists $r \in [0, 1)$ with $\lvert v_n\rvert \le r\lvert w_n\rvert$ for all $n$ (in particular, for any chiral-symmetric perturbation $\lvert v_n - v\rvert \le \delta_v$, $\lvert w_n - w\rvert \le \delta_w$ with $\lvert v\rvert + \delta_v < \lvert w\rvert - \delta_w$), then $\dim_{\C}(\ker H_{v,w}) = 1$ (even if some $v_n = 0$).
+  If there exists $r \in [0, 1)$ with $\lvert v_n\rvert \le r\lvert w_n\rvert$ for all $n$ (in particular, for any chiral-symmetric perturbation $\lvert v_n - v\rvert \le \delta_v$, $\lvert w_n - w\rvert \le \delta_w$ with $\lvert v\rvert + \delta_v < \lvert w\rvert - \delta_w$), then $\dim_{\C}(\ker H_{v,w}) = 1$ (even if some $v_n = 0$, since Lemma~\ref{lem:backward_vanishing} guarantees $\psi_B \equiv 0$).
   \item \emph{Lyapunov-average topological stability (\leanid{disorder_stability_lyapunov}):}
   Suppose $v_n, w_n \neq 0$ for all $n$, and there exist $\gamma < 0$ and $N \in \N$ such that the spatial Ces\`aro average satisfies
   \[
@@ -393,7 +409,12 @@ Let $v, w : \N \to \C$ be bounded hopping sequences with $w_n \neq 0$ for all $n
 \end{enumerate}
 \end{theorem}
 
-Theorem~\ref{thm:disorder}(3) captures the exact real-space topological phase boundary of the disordered 1D chiral chain (where the critical transition occurs at vanishing Lyapunov exponent $\gamma = \lim_{n\to\infty}\frac{1}{n}\sum_{j<n}\ln\lvert v_j/w_j\rvert = 0$~\cite{MondragonShem2014}), verified entirely without probabilistic approximations.
+\begin{remark}[Sharpness of the $\psi_B \equiv 0$ Hypothesis]
+\label{rem:counterexample}
+In Theorem~\ref{thm:disorder}(1), the assumption that $\psi_B \equiv 0$ (e.g.\ $v_n \neq 0$ for all $n$, or backward decay as in Lemma~\ref{lem:backward_vanishing}) cannot be omitted when $v_0 = 0$. Consider $v_0 = 0$, $v_n = 2$ for $n \ge 1$, and $w_n = 1$ for all $n$: then $P_0 = 1$ and $P_n = 0$ for $n \ge 1$, so $\sum_n \lvert P_n\rvert^2 = 1 < \infty$, yet $\ker H_{v,w}$ contains \emph{two} linearly independent zero modes---the $A$-localized mode at $(0, A)$ and a $B$-sublattice mode with $\psi_{2,B}(n) = (-\tfrac{1}{2})^n$. We have machine-verified this counterexample explicitly in \leanid{Examples.counterexample_two_zero_modes}.
+\end{remark}
+
+Theorem~\ref{thm:disorder}(3) captures the exact real-space topological phase boundary of the disordered 1D chiral chain (where the critical transition occurs at vanishing Lyapunov exponent $\gamma = \lim_{n\to\infty}\frac{1}{n}\sum_{j<n}\ln\lvert v_j/w_j\rvert = 0$~\cite{MondragonShem2014,GrafShapiro2018}), verified entirely without probabilistic approximations.
 
 % ============================================================================
 \section{Finite Open Chains and Exponential Hybridization}
@@ -444,7 +465,7 @@ Let $L \ge 1$ and $v, w \in \C$.
 \end{theorem}
 
 \begin{proof}[Proof sketch of (2) in Lean~4]
-Expanding $\hat\psi_L$ and $H_L\hat\psi_L$ in the orthonormal eigenbasis $\{e_i\}_{i=1}^{2L}$ of $H_L$ with real eigenvalues $\{\mu_i\}$ gives $\sum_i \mu_i^2 \lvert\braket{e_i}{\hat\psi_L}\rvert^2 = \lVert H_L\hat\psi_L\rVert^2$ while $\sum_i \lvert\braket{e_i}{\hat\psi_L}\rvert^2 = 1$. Hence at least one eigenvalue satisfies $\lvert\mu_i\rvert \le \lVert H_L\hat\psi_L\rVert \le \lvert w\rvert \lvert v/w\rvert^L = \lvert w\rvert e^{-L/\xi}$. By Proposition~\ref{prop:finite_ker}(2), $\mu_i \neq 0$; setting $E_0 = \lvert\mu_i\rvert > 0$ and pairing the eigenvector with its chiral partner $\Gamma_L e_i$ produces the orthogonal pair $(\phi_+, \phi_-)$ at $\pm E_0$.
+Expanding $\hat\psi_L$ and $H_L\hat\psi_L$ in the orthonormal eigenbasis $\{e_i\}_{i=1}^{2L}$ of $H_L$ with real eigenvalues $\{\mu_i\}$ gives $\sum_i \mu_i^2 \lvert\braket{e_i}{\hat\psi_L}\rvert^2 = \lVert H_L\hat\psi_L\rVert^2$ while $\sum_i \lvert\braket{e_i}{\hat\psi_L}\rvert^2 = 1$. Hence at least one eigenvalue satisfies $\lvert\mu_i\rvert \le \lVert H_L\hat\psi_L\rVert \le \lvert w\rvert \lvert v/w\rvert^L = \lvert w\rvert e^{-L/\xi}$. By Proposition~\ref{prop:finite_ker}(2), $\mu_i \neq 0$; setting $E_0 = \lvert\mu_i\rvert > 0$ and pairing the eigenvector with its chiral partner $\Gamma_L e_i$ produces the orthogonal pair $(\phi_+, \phi_-)$ at $\pm E_0$. Note that Theorem~\ref{thm:finite}(2) establishes strict positivity ($E_0 > 0$) together with the exponential \emph{upper} bound $E_0 \le \lvert w\rvert e^{-L/\xi}$; proving a matching exponential lower bound $E_0 \ge c\,e^{-L/\xi}$ is left for future work.
 \end{proof}
 
 % ============================================================================
@@ -452,24 +473,24 @@ Expanding $\hat\psi_L$ and $H_L\hat\psi_L$ in the orthonormal eigenbasis $\{e_i\
 \label{sec:verification}
 % ============================================================================
 
-The entire repository builds cleanly via \texttt{lake build} on Lean~4 \texttt{v4.37.1} with Mathlib4 \texttt{v4.37.1} (reproduced automatically on fresh Linux runners via GitHub Actions CI), with zero \texttt{sorry}s, zero \texttt{admit}s, and zero custom axioms. An automated meta-level axiom audit (\leanid{scripts/axiom_audit.lean}, executed in CI via \texttt{lake env lean}) inspects all 31 headline theorems across all modules and rejects any dependency outside Lean's three standard classical axioms:
+The entire repository builds cleanly via \texttt{lake build} on Lean~4 \texttt{v4.37.1} with Mathlib4 \texttt{v4.37.1} (reproduced automatically on fresh Linux runners via GitHub Actions CI), with zero \texttt{sorry}s, zero \texttt{admit}s, and zero custom axioms. An automated meta-level axiom audit (\leanid{scripts/axiom_audit.lean}, executed in CI via \texttt{lake env lean}) inspects all 36 headline theorems across all modules and rejects any dependency outside Lean's three standard classical axioms:
 \[
   \{\,\texttt{propext},\; \texttt{Classical.choice},\; \texttt{Quot.sound}\,\}.
 \]
-To exclude vacuous hypotheses, \texttt{Examples.lean} instantiates our theorems on explicit numerical models: the clean topological ($v = 1, w = 2$) and trivial ($v = 2, w = 1$) phases, a finite chain of length $L = 10$, and an alternating strongly disordered chain ($v_{2k} = 2$, $v_{2k+1} = 1/4$, $w_n = 1$; \leanid{alternatingDisorder_finrank_eq_one}) that is locally trivial ($\lvert v_n\rvert > \lvert w_n\rvert$) on infinitely many unit cells yet retains $\dim_{\C}(\ker H) = 1$ by Theorem~\ref{thm:disorder}(3).
+To exclude vacuous hypotheses and verify sharpness, \texttt{Examples.lean} instantiates our theorems on explicit numerical models: the clean topological ($v = 1, w = 2$) and trivial ($v = 2, w = 1$) phases, a finite chain of length $L = 10$, an alternating strongly disordered chain ($v_{2k} = 2$, $v_{2k+1} = 1/4$, $w_n = 1$; \leanid{alternatingDisorder_finrank_eq_one}) that is locally trivial ($\lvert v_n\rvert > \lvert w_n\rvert$) on infinitely many unit cells yet retains $\dim_{\C}(\ker H) = 1$ by Theorem~\ref{thm:disorder}(3), and the $v_0 = 0$ counterexample (\leanid{counterexample_two_zero_modes}) of Remark~\ref{rem:counterexample}.
 
 \paragraph{AI-Assisted Formalization Methodology (Gemini Neon, High Effort).}
 This formalization was developed as an \emph{AI-assisted proof} using \textbf{Gemini Neon} configured at \textbf{High} reasoning effort within a blueprint-first, compiler-in-the-loop workflow. Following a structured division of labor, the mathematical architecture, physical conventions, and modular theorem blueprint (5~milestones from operator theory to disorder stability and finite-size hybridization) were specified up front, while Gemini Neon (High effort) assisted in synthesizing Lean~4 proof scripts, locating Mathlib4 \texttt{v4.37.1} APIs (such as \leanid{lp.instInnerProductSpace}, \leanid{circleIntegral.integral_sub_inv_of_mem_ball}, and \leanid{LinearMap.IsSymmetric.eigenvectorBasis}), and iteratively resolving type-checker diagnostics. Crucially, under Lean's LCF-style architecture, \emph{zero trust in the AI system is required for mathematical soundness}: every definition and proof term is independently verified by the Lean~4 kernel, and the \texttt{\#print axioms} audit guarantees the absence of unproved placeholders or non-standard assumptions. Indeed, kernel feedback directly caught subtle sign and conjugation conventions in the winding integral $W(v, w)$ (Section~\ref{sec:design}) and boundary index edge cases in finite open chains.
 
 \paragraph{Alignment with \texttt{leanprover-community/physlib}.}
-The \texttt{HEPLean/PhysLean} effort has recently evolved into the unified community library \texttt{leanprover-community/physlib}~\cite{ToobySmith2024}, which currently pins Lean~4 and Mathlib4 at \texttt{v4.37.1} and contains an initial condensed-matter module for a finite periodic 1D chain (\texttt{TightBindingChain}). Our project uses the exact same toolchain revision and strictly minimal Mathlib imports, enabling a frictionless upstream pull request into \texttt{Physlib.CondensedMatter.Topological.SSH} without modifying existing \texttt{Physlib} files.
+The \texttt{HEPLean/PhysLean} effort has evolved into the unified community library \texttt{leanprover-community/physlib}~\cite{ToobySmith2024}, which currently pins Lean~4 and Mathlib4 at \texttt{v4.37.1}, contains an initial condensed-matter module for a finite periodic 1D chain (\texttt{TightBindingChain}), and provides a dedicated \texttt{CondensedMatter/Topology} directory. Our project uses the exact same toolchain revision and strictly minimal Mathlib imports, enabling an upstream pull request targeting \texttt{PhyslibAlpha/CondensedMatter/Topology/SSH} (the lighter-review entry point suited for AI-assisted contributions) and subsequent promotion into \texttt{Physlib/CondensedMatter/Topology/SSH}.
 
 % ============================================================================
 \section{Related Work and Outlook}
 \label{sec:related}
 % ============================================================================
 
-The mathematical physics of the SSH model and 1D chiral chains is developed in detail by Su, Schrieffer, and Heeger~\cite{SSH1979}, Asb\'oth, Oroszl\'any, and P\'alyi~\cite{Asboth2016}, Mondragon-Shem et al.~\cite{MondragonShem2014} (who analyze chiral-symmetric disorder via the Lyapunov exponent), and Prodan and Schulz-Baldes~\cite{Prodan2016} (who treat bulk-boundary correspondences in arbitrary dimension via $K$-theory). On the interactive theorem proving side, Lean~4 formalizations of physics have progressed rapidly in high-energy physics and statistical mechanics via \texttt{Physlib}~\cite{ToobySmith2024}, in quantum information theory~\cite{QuantumInfo}, and in complex analysis via Mathlib4's Cauchy integral library~\cite{Mathlib2020}. To the best of our knowledge, \texttt{SSHBulkBoundary} is the first machine-checked formalization of a topological phase of matter combining complex-analytic bulk invariants, infinite-dimensional $\ell^2$ boundary zero-mode classification, chiral-symmetric disorder stability, and finite-size exponential hybridization.
+The mathematical physics of the SSH model and 1D chiral chains is developed in detail by Su, Schrieffer, and Heeger~\cite{SSH1979}, Asb\'oth, Oroszl\'any, and P\'alyi~\cite{Asboth2016}, Chen and Chiou~\cite{ChenChiou2020} (who give an elementary rigorous proof of the bulk-boundary correspondence for the generalized SSH model via linear difference equations and Cauchy's integral formula), Mondragon-Shem et al.~\cite{MondragonShem2014}, Graf and Shapiro~\cite{GrafShapiro2018} (who rigorously prove the bulk-edge correspondence for strongly disordered chiral chains via Lyapunov exponents and topological indices), and Prodan and Schulz-Baldes~\cite{Prodan2016} (who treat bulk-boundary correspondences in arbitrary dimension via $K$-theory). On the interactive theorem proving side, Lean~4 formalizations of physics have progressed rapidly in high-energy physics and statistical mechanics via \texttt{Physlib}~\cite{ToobySmith2024}, in quantum information theory~\cite{QuantumInfo}, and in complex analysis via Mathlib4's Cauchy integral library~\cite{Mathlib2020}. To the best of our knowledge, \texttt{SSHBulkBoundary} is the first machine-checked formalization of a topological phase of matter combining complex-analytic bulk invariants, infinite-dimensional $\ell^2$ boundary zero-mode classification, chiral-symmetric disorder stability, and finite-size exponential hybridization bounds.
 
 \paragraph{Future Directions.}
 Several natural extensions build directly on our infrastructure:
@@ -495,6 +516,18 @@ Lecture Notes in Physics \textbf{919}, Springer (2016).
 I.~Mondragon-Shem, T.~L.~Hughes, J.~Song, and E.~Prodan,
 \emph{Topological Criticality in the Chiral-Symmetric AIII Class at Strong Disorder},
 Physical Review Letters \textbf{113}(4), 046802 (2014).
+
+\bibitem{GrafShapiro2018}
+G.~M.~Graf and J.~Shapiro,
+\emph{The Bulk-Edge Correspondence for Disordered Chiral Chains},
+Communications in Mathematical Physics \textbf{363}(3), 829--846 (2018),
+arXiv:1801.09487.
+
+\bibitem{ChenChiou2020}
+B.-H.~Chen and D.-W.~Chiou,
+\emph{An Elementary Rigorous Proof of Bulk-Boundary Correspondence in the Generalized Su--Schrieffer--Heeger Model},
+Physics Letters A \textbf{384}(7), 126168 (2020),
+arXiv:1705.06913.
 
 \bibitem{Prodan2016}
 E.~Prodan and H.~Schulz-Baldes,

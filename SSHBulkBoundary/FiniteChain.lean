@@ -3,7 +3,7 @@ import SSHBulkBoundary.Boundary
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 
 /-!
-# Milestone 5: Finite Open SSH Chain & Exponential Edge-State Hybridization ($E \sim e^{-L/\xi}$)
+# Milestone 5: Finite Open SSH Chain & Exponential Hybridization Bound ($0 < E_0 \le |w| e^{-L/\xi}$)
 
 This file formalizes the finite open 1D SSH chain of $L$ unit cells on
 $\mathcal{H}_L = \mathbb{C}^L \otimes \mathbb{C}^2 \cong \ell^2(\operatorname{Fin} L \times \operatorname{Fin} 2)$:
@@ -18,10 +18,11 @@ $\mathcal{H}_L = \mathbb{C}^L \otimes \mathbb{C}^2 \cong \ell^2(\operatorname{Fi
   $\|H_L \hat\psi_L\| \le |w|\,e^{-L/\xi}$, and exact hybridization matrix element
   $|\langle \hat\psi_R | H_L | \hat\psi_L \rangle| =
   \frac{|w|(1 - |v/w|^2)}{1 - |v/w|^{2L}} e^{-L/\xi}$.
-* **Spectral-theorem hybridization bound (`exists_hybridized_eigenpair_exp_small`)**:
+* **Spectral-theorem upper bound (`exists_hybridized_eigenpair_exp_small`)**:
   For every $L \ge 1$ and $0 < |v| < |w|$, $H_L$ possesses an exact chiral-partner pair of
   orthogonal eigenstates $\phi_\pm$ with $H_L \phi_\pm = \pm E_0 \phi_\pm$ and
-  $0 < E_0 \le |w|\,|v/w|^L = |w|\,e^{-L/\xi}$.
+  $0 < E_0 \le |w|\,|v/w|^L = |w|\,e^{-L/\xi}$ (strict positivity plus exponential upper bound;
+  a matching exponential lower bound on $E_0$ is not proved here).
 * **Trivial-phase finite-chain gap (`finite_trivial_spectral_gap`)**:
   For $|v| > |w|$, every state satisfies $(|v| - |w|)\|\psi\| \le \|H_L \psi\|$, so every
   eigenvalue of $H_L$ satisfies $|E| \ge |v| - |w| > 0$ (no in-gap states for any $L$).

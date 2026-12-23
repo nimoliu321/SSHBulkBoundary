@@ -119,6 +119,88 @@ example : ∃ (E₀ : ℝ) (φ_plus φ_minus : FiniteSSHSpace 10),
     finiteSSHOp 10 1 2 φ_minus = (-(E₀ : ℂ)) • φ_minus :=
   exists_hybridized_eigenpair_exp_small (by norm_num) (by norm_num) (by norm_num)
 
+/-! ### Sharpness Counterexample: Why `hBzero` (or `∀ n, v n ≠ 0`) Cannot Be Dropped -/
+
+/-- Counterexample hopping sequence with $v_0 = 0$, $v_n = 2$ for $n \ge 1$, and $w_n = 1$:
+here $\sum_n |P_n|^2 = 1 < \infty$, yet $\ker H_{v,w}$ contains TWO linearly independent
+zero modes (one localized at $(0, A)$ and one on sublattice $B$ with $\psi_B(n) = (-1/2)^n$). -/
+def counterexampleHoppings : BoundedHoppings where
+  v := fun n => if n = 0 then 0 else (2 : ℂ)
+  w := fun _ => (1 : ℂ)
+  boundV := 2
+  boundW := 1
+  boundV_nonneg := by norm_num
+  boundW_nonneg := by norm_num
+  norm_v_le := fun n => by split_ifs <;> norm_num
+  norm_w_le := fun _ => by norm_num
+
+/-- For `counterexampleHoppings`, the $A$-sublattice zero-mode series converges trivially
+($P_0 = 1$, $P_n = 0$ for $n \ge 1$), yet there exist TWO linearly independent zero modes in
+$\ker H_{v,w}$ (showing that $\sum_n |P_n|^2 < \infty$ alone does not imply $\dim \ker H = 1$
+without `hBzero` / $\forall n, v_n \neq 0$). -/
+theorem counterexample_two_zero_modes :
+    Summable (fun n => ‖cumulRatio counterexampleHoppings n‖ ^ 2) ∧
+    ∃ (ψ₁ ψ₂ : SSHSpace),
+      ψ₁ ∈ LinearMap.ker (disorderedHamiltonian counterexampleHoppings).toLinearMap ∧
+      ψ₂ ∈ LinearMap.ker (disorderedHamiltonian counterexampleHoppings).toLinearMap ∧
+      LinearIndependent ℂ ![ψ₁, ψ₂] := by
+  have hP_zero : ∀ n, 0 < n → cumulRatio counterexampleHoppings n = 0 := by
+    intro n hn
+    cases n with
+    | zero => omega
+    | succ k =>
+      induction k with
+      | zero => simp [cumulRatio, counterexampleHoppings]
+      | succ m ih =>
+        rw [cumulRatio_succ, ih (Nat.succ_pos m), zero_mul]
+  have hsumP : Summable (fun n => ‖cumulRatio counterexampleHoppings n‖ ^ 2) := by
+    refine summable_of_ne_finset_zero (s := {0}) (fun n hn => ?_)
+    have hpos : 0 < n := Nat.pos_of_ne_zero (Finset.notMem_singleton.1 hn)
+    rw [hP_zero n hpos, norm_zero, zero_pow (by norm_num : 2 ≠ 0)]
+  -- Zero mode 1: strictly localized at (0, A)
+  let ψ₁ : SSHSpace := disorderedZeroMode counterexampleHoppings hsumP
+  have hψ₁_ker : ψ₁ ∈ LinearMap.ker (disorderedHamiltonian counterexampleHoppings).toLinearMap :=
+    disorderedZeroMode_mem_ker counterexampleHoppings (fun _ => by simp [counterexampleHoppings]) hsumP
+  -- Zero mode 2: supported on sublattice B with ψ_B(n) = (-1/2)^n
+  have hsumB : Summable (fun n : ℕ => ‖cellVec 0 ((-1 / 2 : ℂ) ^ n)‖ ^ 2) := by
+    have heq : (fun n : ℕ => ‖cellVec 0 ((-1 / 2 : ℂ) ^ n)‖ ^ 2) = fun n => (1 / 4 : ℝ) ^ n := by
+      funext n
+      rw [norm_sq_cellVec, norm_zero, zero_pow (by norm_num : 2 ≠ 0), zero_add, norm_pow]
+      have hhalf : ‖(-1 / 2 : ℂ)‖ = 1 / 2 := by norm_num
+      rw [hhalf, ← pow_mul, mul_comm n 2, pow_mul]
+      norm_num
+    rw [heq]
+    exact summable_geometric_of_lt_one (by norm_num) (by norm_num)
+  let ψ₂ : SSHSpace := ⟨fun n => cellVec 0 ((-1 / 2 : ℂ) ^ n), by
+    apply memℓp_gen
+    simpa using hsumB⟩
+  have hψ₂_ker : ψ₂ ∈ LinearMap.ker (disorderedHamiltonian counterexampleHoppings).toLinearMap := by
+    rw [mem_ker_iff]
+    refine ⟨by simp [counterexampleHoppings], fun n => ?_, fun n => ?_⟩
+    · change (if n + 1 = 0 then (0 : ℂ) else 2) * ((-1 / 2 : ℂ) ^ (n + 1)) +
+        star (1 : ℂ) * ((-1 / 2 : ℂ) ^ n) = 0
+      simp only [Nat.succ_ne_zero, ↓reduceIte, star_one, one_mul, pow_succ]
+      ring
+    · change star (counterexampleHoppings.v n) * 0 + counterexampleHoppings.w n * 0 = 0
+      ring
+  have hind : LinearIndependent ℂ ![ψ₁, ψ₂] := by
+    rw [Fintype.linearIndependent_iff]
+    intro c hc i
+    have hA0 := congrArg (fun φ : SSHSpace => ampA φ 0) hc
+    have hB0 := congrArg (fun φ : SSHSpace => ampB φ 0) hc
+    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, ampA_add, ampB_add,
+      ampA_smul, ampB_smul, ampA_zero, ampB_zero] at hA0 hB0
+    have h1A : ampA ψ₁ 0 = 1 := by simp [ψ₁]
+    have h1B : ampB ψ₁ 0 = 0 := by simp [ψ₁]
+    have h2A : ampA ψ₂ 0 = 0 := rfl
+    have h2B : ampB ψ₂ 0 = 1 := by change (-1 / 2 : ℂ) ^ 0 = 1; simp
+    rw [h1A, h2A, mul_one, mul_zero, add_zero] at hA0
+    rw [h1B, h2B, mul_zero, mul_one, zero_add] at hB0
+    fin_cases i
+    · exact hA0
+    · exact hB0
+  exact ⟨hsumP, ψ₁, ψ₂, hψ₁_ker, hψ₂_ker, hind⟩
+
 end SSHBulkBoundary.Examples
 
 end

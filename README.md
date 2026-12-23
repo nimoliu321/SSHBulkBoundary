@@ -10,11 +10,12 @@ Complete, machine-verified, AI-assisted formalization in **Lean 4 (`v4.37.1`, al
 
 | Path | Description |
 | :--- | :--- |
-| `SSHBulkBoundary/Basic.lean` | **Milestone 1:** $\ell^2(\mathbb{N}, \mathbb{C}^2)$ Hilbert space, Pauli matrices, boundedness & self-adjointness of $H_{v,w}$ (uniform & disordered), chiral operator $\Gamma = I \otimes \sigma_z$, $\Gamma H \Gamma = -H$, and spectral symmetry ($E \leftrightarrow -E$). |
-| `SSHBulkBoundary/Bulk.lean` | **Milestone 2:** Bulk Bloch Hamiltonian $H(k) = \mathbf{d}(k)\cdot\boldsymbol{\sigma}$, open spectral gap for $\|v\| \neq \|w\|$, and non-circular Cauchy-integral evaluation of the winding number $\nu(v, w) \in \{0, 1\}$. |
+| `SSHBulkBoundary/Basic.lean` | **Milestone 1:** $\ell^2(\mathbb{N}, \mathbb{C}^2)$ Hilbert space, Pauli matrices, boundedness & self-adjointness of $H_{v,w}$ (uniform & disordered), chiral operator $\Gamma = I \otimes \sigma_z$, $\Gamma H \Gamma = -H$, spectral symmetry ($E \leftrightarrow -E$), and infinite-dimensional $\ell^2$ operator gap bounds. |
+| `SSHBulkBoundary/Bulk.lean` | **Milestone 2:** Bulk Bloch Hamiltonian $H(k) = \mathbf{d}(k)\cdot\boldsymbol{\sigma}$, real-space Bloch plane-wave relation, open bulk matrix gap for $\|v\| \neq \|w\|$, and non-circular Cauchy-integral evaluation of the winding number $\nu(v, w) \in \{0, 1\}$. |
 | `SSHBulkBoundary/Boundary.lean` | **Milestone 3:** Kernel recurrence equations, explicit normalized edge zero mode with localization length $\xi = 1/\ln(\|w\|/\|v\|)$, uniqueness ($\dim\ker H = 1$) for $\|v\| < \|w\|$, and absence ($\ker H = \bot$) for $\|v\| > \|w\|$. |
-| `SSHBulkBoundary/BulkBoundary.lean` | **Milestone 4:** Bulk-boundary correspondence ($\dim_{\mathbb{C}} \ker H_{v,w} = \nu(v, w)$), chiral index theorem, exact $\ell^2$ disorder criterion, uniform/perturbative stability, and Lyapunov-average disorder robustness. |
-| `SSHBulkBoundary/FiniteChain.lean` | **Milestone 5:** Finite open SSH chain $H_L$ on $\mathbb{C}^L \otimes \mathbb{C}^2$, kernel dichotomy ($\dim\ker H_L = 2$ at $v=0$ vs. $\ker H_L = \bot$ for $v \neq 0$), exact hybridization coupling, spectral-theorem bound $0 < E_0 \le \|w\| e^{-L/\xi}$, and uniform trivial-phase gap $\|E\| \ge \|v\| - \|w\|$. |
+| `SSHBulkBoundary/BulkBoundary.lean` | **Milestone 4:** Bulk-boundary correspondence ($\dim_{\mathbb{C}} \ker H_{v,w} = \nu(v, w)$), chiral index theorem, exact $\ell^2$ disorder criterion (under $\psi_B \equiv 0$, e.g. $v_n \neq 0$), uniform/perturbative stability, and Lyapunov-average disorder robustness. |
+| `SSHBulkBoundary/FiniteChain.lean` | **Milestone 5:** Finite open SSH chain $H_L$ on $\mathbb{C}^L \otimes \mathbb{C}^2$, kernel dichotomy ($\dim\ker H_L = 2$ at $v=0$ vs. $\ker H_L = \bot$ for $v \neq 0$), exact hybridization coupling, spectral-theorem upper bound $0 < E_0 \le \|w\| e^{-L/\xi}$, and uniform trivial-phase gap $\|E\| \ge \|v\| - \|w\|$. |
+| `SSHBulkBoundary/Examples.lean` | Concrete non-vacuity witnesses (clean phases, alternating strong disorder, $L=10$ chain) and machine-verified $v_0 = 0$ counterexample showing sharpness of the $\psi_B \equiv 0$ condition. |
 | `blueprint/blueprint.tex`, `blueprint.pdf` | `leanblueprint`-compatible mathematical blueprint and dependency map. |
 | `paper/paper.tex`, `paper/paper.pdf`, `paper/references.bib` | Complete publication-ready manuscript targeting CPP / ITP / JFR / arXiv (`math-ph`, `cond-mat.mes-hall`). |
 | `PHYSLIB_PR.md` | Upstream integration guide and PR template for `leanprover-community/physlib`. |
@@ -26,4 +27,4 @@ lake exe cache get
 lake build
 ```
 
-All 23 headline theorems have been audited with `#print axioms` and depend exclusively on `[propext, Classical.choice, Quot.sound]`, with **0 errors** and **0 `sorry`s**.
+All **36 headline theorems** (out of 156 public / 181 total lemmas and theorems, 2,902 LOC) are programmatically audited by `lake env lean scripts/axiom_audit.lean` and depend exclusively on `[propext, Classical.choice, Quot.sound]`, with **0 errors** and **0 `sorry`s**.

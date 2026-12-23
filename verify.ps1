@@ -10,6 +10,7 @@ $modules = @(
   @{ Src = "SSHBulkBoundary\Boundary.lean"; Out = ".lake\build\lib\lean\SSHBulkBoundary\Boundary.olean" },
   @{ Src = "SSHBulkBoundary\BulkBoundary.lean"; Out = ".lake\build\lib\lean\SSHBulkBoundary\BulkBoundary.olean" },
   @{ Src = "SSHBulkBoundary\FiniteChain.lean"; Out = ".lake\build\lib\lean\SSHBulkBoundary\FiniteChain.olean" },
+  @{ Src = "SSHBulkBoundary\Examples.lean"; Out = ".lake\build\lib\lean\SSHBulkBoundary\Examples.olean" },
   @{ Src = "SSHBulkBoundary.lean"; Out = ".lake\build\lib\lean\SSHBulkBoundary.olean" }
 )
 
@@ -18,4 +19,9 @@ foreach ($m in $modules) {
   & $lean -R . -o $m.Out $m.Src
   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
-Write-Host "All modules verified with 0 errors!"
+
+Write-Host "Running programmatic axiom audit..."
+& $lean scripts\axiom_audit.lean
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+Write-Host "All modules and axiom audit verified with 0 errors!"

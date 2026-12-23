@@ -625,6 +625,169 @@ theorem ssh_spectral_symmetry (v w : ℂ) {ψ : SSHSpace} {E : ℂ}
     sshHamiltonian v w (chiralOp ψ) = (-E) • chiralOp ψ :=
   spectral_symmetry (uniformHoppings v w) heig
 
+/-! ### Operator Norm Lower Bounds ($\ell^2$ Spectral Gap Estimates) -/
+
+/-- Exact decomposition of the uniform half-infinite SSH Hamiltonian into intracell hopping
+$V$ (isometric up to factor $|v|$) and intercell hopping $W$ (norm $\le |w|$, and exact
+norm $|w|$ on states with $\psi_A(0) = 0$). -/
+private def intracellAction (v : ℂ) (ψ : SSHSpace) (n : ℕ) : CellVec :=
+  cellVec (v * ampB ψ n) (star v * ampA ψ n)
+
+private def intercellAction (w : ℂ) (ψ : SSHSpace) (n : ℕ) : CellVec :=
+  cellVec (match n with | 0 => 0 | k + 1 => star w * ampB ψ k) (w * ampA ψ (n + 1))
+
+private lemma memℓp_intracellAction (v : ℂ) (ψ : SSHSpace) :
+    Memℓp (intracellAction v ψ) 2 := by
+  apply memℓp_gen
+  have hsum : Summable (fun n => ‖intracellAction v ψ n‖ ^ 2) := by
+    have heq : (fun n => ‖intracellAction v ψ n‖ ^ 2) = fun n => ‖v‖ ^ 2 * ‖ψ n‖ ^ 2 := by
+      funext n
+      rw [intracellAction, norm_sq_cellVec, norm_sq_cellVec_eq, norm_mul, norm_mul, norm_star,
+        mul_pow, mul_pow]
+      change ‖v‖ ^ 2 * ‖ampB ψ n‖ ^ 2 + ‖v‖ ^ 2 * ‖ampA ψ n‖ ^ 2 =
+        ‖v‖ ^ 2 * (‖ampA ψ n‖ ^ 2 + ‖ampB ψ n‖ ^ 2)
+      ring
+    rw [heq]
+    exact (summable_norm_sq_site ψ).mul_left _
+  simpa using hsum
+
+private lemma memℓp_intercellAction (w : ℂ) (ψ : SSHSpace) :
+    Memℓp (intercellAction w ψ) 2 := by
+  apply memℓp_gen
+  have hsum : Summable (fun n => ‖intercellAction w ψ n‖ ^ 2) := by
+    have heq : (fun n => ‖intercellAction w ψ n‖ ^ 2) =
+        fun n => ‖w‖ ^ 2 * (match n with | 0 => (0 : ℝ) | k + 1 => ‖ampB ψ k‖ ^ 2) +
+          ‖w‖ ^ 2 * ‖ampA ψ (n + 1)‖ ^ 2 := by
+      funext n
+      rw [intercellAction.eq_def, norm_sq_cellVec, norm_mul, mul_pow]
+      cases n <;> simp [mul_pow]
+    rw [heq]
+    exact ((summable_prev_ampB ψ).mul_left _).add ((summable_next_ampA ψ).mul_left _)
+  simpa using hsum
+
+/-- **Infinite-Dimensional $\ell^2$ Trivial-Phase Operator Lower Bound**:
+For all $v, w \in \mathbb{C}$ and $\psi \in \ell^2(\mathbb{N}, \mathbb{C}^2)$,
+$(|v| - |w|)\|\psi\| \le \|H_{v,w}\psi\|$. In particular, when $|v| > |w|$, the operator
+$H_{v,w}$ on $\ell^2(\mathbb{N}, \mathbb{C}^2)$ is bounded below by $|v| - |w| > 0$. -/
+theorem sshHamiltonian_trivial_norm_ge (v w : ℂ) (ψ : SSHSpace) :
+    (‖v‖ - ‖w‖) * ‖ψ‖ ≤ ‖sshHamiltonian v w ψ‖ := by
+  let Vψ : SSHSpace := ⟨intracellAction v ψ, memℓp_intracellAction v ψ⟩
+  let Wψ : SSHSpace := ⟨intercellAction w ψ, memℓp_intercellAction w ψ⟩
+  have hdecomp : sshHamiltonian v w ψ = Vψ + Wψ := by
+    apply ssh_ext <;> intro n
+    · cases n with
+      | zero =>
+        rw [ampA_add, sshHamiltonian_ampA_zero]
+        change v * ampB ψ 0 = v * ampB ψ 0 + 0
+        ring
+      | succ k =>
+        rw [ampA_add, sshHamiltonian_ampA_succ]
+        rfl
+    · rw [ampB_add, sshHamiltonian_ampB]
+      rfl
+  have hnormV : ‖Vψ‖ = ‖v‖ * ‖ψ‖ := by
+    have hsq : ‖Vψ‖ ^ 2 = (‖v‖ * ‖ψ‖) ^ 2 := by
+      rw [norm_sq_eq_tsum_site, mul_pow, norm_sq_eq_tsum_site, ← tsum_mul_left]
+      congr 1 with n
+      change ‖intracellAction v ψ n‖ ^ 2 = ‖v‖ ^ 2 * ‖ψ n‖ ^ 2
+      rw [intracellAction, norm_sq_cellVec, norm_sq_cellVec_eq, norm_mul, norm_mul, norm_star,
+        mul_pow, mul_pow]
+      change ‖v‖ ^ 2 * ‖ampB ψ n‖ ^ 2 + ‖v‖ ^ 2 * ‖ampA ψ n‖ ^ 2 =
+        ‖v‖ ^ 2 * (‖ampA ψ n‖ ^ 2 + ‖ampB ψ n‖ ^ 2)
+      ring
+    nlinarith [norm_nonneg Vψ, mul_nonneg (norm_nonneg v) (norm_nonneg ψ)]
+  have hnormW : ‖Wψ‖ ≤ ‖w‖ * ‖ψ‖ := by
+    have hsq : ‖Wψ‖ ^ 2 ≤ (‖w‖ * ‖ψ‖) ^ 2 := by
+      rw [norm_sq_eq_tsum_site, mul_pow]
+      have heq : (fun n => ‖Wψ n‖ ^ 2) =
+          fun n => ‖w‖ ^ 2 * (match n with | 0 => (0 : ℝ) | k + 1 => ‖ampB ψ k‖ ^ 2) +
+            ‖w‖ ^ 2 * ‖ampA ψ (n + 1)‖ ^ 2 := by
+        funext n
+        change ‖intercellAction w ψ n‖ ^ 2 = _
+        rw [intercellAction.eq_def, norm_sq_cellVec, norm_mul, mul_pow]
+        cases n <;> simp [mul_pow]
+      rw [heq, Summable.tsum_add ((summable_prev_ampB ψ).mul_left _)
+            ((summable_next_ampA ψ).mul_left _),
+          tsum_mul_left, tsum_mul_left, tsum_prev_ampB ψ]
+      have hAB : (∑' n, ‖ampB ψ n‖ ^ 2) + (∑' n, ‖ampA ψ n‖ ^ 2) = ‖ψ‖ ^ 2 := by
+        rw [norm_sq_eq_tsum, Summable.tsum_add (summable_norm_sq_ampA ψ) (summable_norm_sq_ampB ψ),
+          add_comm]
+      have hnext := tsum_next_ampA_le ψ
+      have hw_nn : 0 ≤ ‖w‖ ^ 2 := sq_nonneg _
+      nlinarith
+    nlinarith [norm_nonneg Wψ, mul_nonneg (norm_nonneg w) (norm_nonneg ψ)]
+  have hrev : ‖Vψ‖ - ‖Wψ‖ ≤ ‖Vψ + Wψ‖ := by
+    simpa [norm_neg] using norm_sub_norm_le Vψ (-Wψ)
+  rw [hdecomp]
+  linarith
+
+/-- **$\ell^2$ Trivial-Phase Spectral Gap**: Every eigenvalue $E$ of the infinite-dimensional
+operator $H_{v,w}$ on $\ell^2(\mathbb{N}, \mathbb{C}^2)$ satisfies $|E| \ge |v| - |w|$
+(strictly positive in the trivial phase $|v| > |w|$). -/
+theorem sshHamiltonian_trivial_spectral_gap {v w E : ℂ} {ψ : SSHSpace}
+    (hψ : ψ ≠ 0) (heig : sshHamiltonian v w ψ = E • ψ) :
+    ‖v‖ - ‖w‖ ≤ ‖E‖ := by
+  have hle := sshHamiltonian_trivial_norm_ge v w ψ
+  rw [heig, norm_smul] at hle
+  exact le_of_mul_le_mul_right hle (norm_pos_iff.2 hψ)
+
+/-- **$\ell^2$ Bulk Gap on States Vanishing at the Boundary Site $(0, A)$**:
+Whenever $\psi_A(0) = 0$, the intercell hopping operator is isometric up to $|w|$, yielding
+$\bigl||v| - |w|\bigr|\,\|\psi\| \le \|H_{v,w}\psi\|$ in both gapped phases. -/
+theorem sshHamiltonian_bulk_gap_of_ampA_zero (v w : ℂ) {ψ : SSHSpace} (h0 : ampA ψ 0 = 0) :
+    |‖v‖ - ‖w‖| * ‖ψ‖ ≤ ‖sshHamiltonian v w ψ‖ := by
+  let Vψ : SSHSpace := ⟨intracellAction v ψ, memℓp_intracellAction v ψ⟩
+  let Wψ : SSHSpace := ⟨intercellAction w ψ, memℓp_intercellAction w ψ⟩
+  have hdecomp : sshHamiltonian v w ψ = Vψ + Wψ := by
+    apply ssh_ext <;> intro n
+    · cases n with
+      | zero =>
+        rw [ampA_add, sshHamiltonian_ampA_zero]
+        change v * ampB ψ 0 = v * ampB ψ 0 + 0
+        ring
+      | succ k =>
+        rw [ampA_add, sshHamiltonian_ampA_succ]
+        rfl
+    · rw [ampB_add, sshHamiltonian_ampB]
+      rfl
+  have hnormV : ‖Vψ‖ = ‖v‖ * ‖ψ‖ := by
+    have hsq : ‖Vψ‖ ^ 2 = (‖v‖ * ‖ψ‖) ^ 2 := by
+      rw [norm_sq_eq_tsum_site, mul_pow, norm_sq_eq_tsum_site, ← tsum_mul_left]
+      congr 1 with n
+      change ‖intracellAction v ψ n‖ ^ 2 = ‖v‖ ^ 2 * ‖ψ n‖ ^ 2
+      rw [intracellAction, norm_sq_cellVec, norm_sq_cellVec_eq, norm_mul, norm_mul, norm_star,
+        mul_pow, mul_pow]
+      change ‖v‖ ^ 2 * ‖ampB ψ n‖ ^ 2 + ‖v‖ ^ 2 * ‖ampA ψ n‖ ^ 2 =
+        ‖v‖ ^ 2 * (‖ampA ψ n‖ ^ 2 + ‖ampB ψ n‖ ^ 2)
+      ring
+    nlinarith [norm_nonneg Vψ, mul_nonneg (norm_nonneg v) (norm_nonneg ψ)]
+  have hnormW : ‖Wψ‖ = ‖w‖ * ‖ψ‖ := by
+    have hsq : ‖Wψ‖ ^ 2 = (‖w‖ * ‖ψ‖) ^ 2 := by
+      rw [norm_sq_eq_tsum_site, mul_pow]
+      have heq : (fun n => ‖Wψ n‖ ^ 2) =
+          fun n => ‖w‖ ^ 2 * (match n with | 0 => (0 : ℝ) | k + 1 => ‖ampB ψ k‖ ^ 2) +
+            ‖w‖ ^ 2 * ‖ampA ψ (n + 1)‖ ^ 2 := by
+        funext n
+        change ‖intercellAction w ψ n‖ ^ 2 = _
+        rw [intercellAction.eq_def, norm_sq_cellVec, norm_mul, mul_pow]
+        cases n <;> simp [mul_pow]
+      have hnext_eq : (∑' n, ‖ampA ψ (n + 1)‖ ^ 2) = ∑' n, ‖ampA ψ n‖ ^ 2 := by
+        have h := Summable.tsum_eq_zero_add (summable_norm_sq_ampA ψ)
+        rw [h0, norm_zero, zero_pow (by norm_num : 2 ≠ 0), zero_add] at h
+        exact h.symm
+      rw [heq, Summable.tsum_add ((summable_prev_ampB ψ).mul_left _)
+            ((summable_next_ampA ψ).mul_left _),
+          tsum_mul_left, tsum_mul_left, tsum_prev_ampB ψ, hnext_eq, ← mul_add]
+      have hAB : (∑' n, ‖ampB ψ n‖ ^ 2) + (∑' n, ‖ampA ψ n‖ ^ 2) = ‖ψ‖ ^ 2 := by
+        rw [norm_sq_eq_tsum, Summable.tsum_add (summable_norm_sq_ampA ψ) (summable_norm_sq_ampB ψ),
+          add_comm]
+      rw [hAB]
+    nlinarith [norm_nonneg Wψ, mul_nonneg (norm_nonneg w) (norm_nonneg ψ)]
+  have hrev : |‖Vψ‖ - ‖Wψ‖| ≤ ‖Vψ + Wψ‖ := by
+    simpa [norm_neg] using abs_norm_sub_norm_le Vψ (-Wψ)
+  rw [← hdecomp, hnormV, hnormW, ← sub_mul, abs_mul, abs_of_nonneg (norm_nonneg ψ)] at hrev
+  exact hrev
+
 end SSHBulkBoundary
 
 end
