@@ -9,4 +9,5 @@
 /paper/*.toc
 /paper/*.bbl
 /paper/*.blg
+/dist
 texput.log

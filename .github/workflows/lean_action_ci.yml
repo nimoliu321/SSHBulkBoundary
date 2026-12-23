@@ -1,0 +1,37 @@
+name: Lean 4 CI & Axiom Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-audit:
+    name: Build, Sorry Check & Axiom Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib4 prebuilt cache
+        run: lake exe cache get
+
+      - name: Build all Lean 4 modules
+        run: lake build
+
+      - name: Verify zero sorry / admit / custom axioms
+        run: |
+          if grep -rnE '\bsorry\b|\badmit\b|^axiom ' SSHBulkBoundary.lean SSHBulkBoundary/; then
+            echo "ERROR: Found sorry, admit, or custom axiom!"
+            exit 1
+          fi
+          echo "OK: Zero sorry / admit / custom axioms found."
+
+      - name: Run strict programmatic axiom audit
+        run: lake env lean scripts/axiom_audit.lean

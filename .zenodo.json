@@ -1,0 +1,24 @@
+{
+  "title": "SSHBulkBoundary: Machine-Checked Bulk-Boundary Correspondence, Disorder Stability, and Finite-Size Hybridization for the 1D Su-Schrieffer-Heeger Model in Lean 4",
+  "description": "Complete, machine-verified Lean 4 (v4.37.1 / Mathlib4) formalization of the 1D Su-Schrieffer-Heeger (SSH) topological insulator, including boundedness and self-adjointness on l^2(N, C^2), chiral symmetry, Cauchy-integral winding number evaluation, bulk-boundary correspondence and chiral index theorem, exact/uniform/Lyapunov-average disorder stability, and finite open chain exponential hybridization (0 < E_0 <= |w| exp(-L/xi)). Developed in an AI-assisted workflow with Gemini Neon (High effort) and verified with zero sorrys and standard axioms only.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "creators": [
+    {
+      "name": "Liu, Nimo"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "Mathlib4",
+    "Physlib",
+    "Interactive Theorem Proving",
+    "Topological Insulators",
+    "Su-Schrieffer-Heeger Model",
+    "Bulk-Boundary Correspondence",
+    "Condensed Matter Physics",
+    "Formal Verification",
+    "AI-Assisted Proof"
+  ]
+}

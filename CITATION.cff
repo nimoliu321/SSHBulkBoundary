@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: "SSHBulkBoundary: Machine-Checked Bulk-Boundary Correspondence for the 1D Su-Schrieffer-Heeger Model in Lean 4"
+message: "If you use this Lean 4 formalization or paper in your research, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Liu"
+    given-names: "Nimo"
+    email: "nimoliu321@gmail.com"
+repository-code: "https://github.com/nimoliu321/SSHBulkBoundary"
+url: "https://github.com/nimoliu321/SSHBulkBoundary"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-12-23"
+keywords:
+  - "Lean 4"
+  - "Mathlib4"
+  - "Physlib"
+  - "Topological Insulators"
+  - "Su-Schrieffer-Heeger Model"
+  - "Bulk-Boundary Correspondence"
+  - "Interactive Theorem Proving"
+  - "AI-Assisted Proof"
+abstract: >-
+  Machine-checked formalization in Lean 4 (v4.37.1, aligned with leanprover-community/physlib)
+  of the 1D Su-Schrieffer-Heeger tight-binding model, covering chiral symmetry, open bulk gap,
+  Cauchy-integral winding number, half-infinite boundary zero modes, bulk-boundary correspondence,
+  uniform and Lyapunov-average chiral-symmetric disorder stability, and finite open chain
+  exponential hybridization.
