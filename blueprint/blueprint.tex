@@ -1,0 +1,336 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+% Blueprint compatibility macros (compatible with leanblueprint / plastex)
+\providecommand{\lean}[1]{\par\noindent\texttt{\small [Lean: \detokenize{#1}]}\par}
+\providecommand{\leanok}{}
+\providecommand{\uses}[1]{\par\noindent\textit{\small Uses: \detokenize{#1}}\par}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{corollary}[definition]{Corollary}
+\newtheorem{remark}[definition]{Remark}
+
+\title{\textbf{Formal Verification of the Bulk-Boundary Correspondence\\in the 1D Su--Schrieffer--Heeger (SSH) Model in Lean 4}}
+\author{Blueprint \& Dependency Graph for \texttt{SSHBulkBoundary} (Physlib-Ready)}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This blueprint specifies the complete formalization in Lean~4 (built on Mathlib4, targeting integration into \texttt{leanprover-community/physlib}) of the bulk-boundary correspondence for the one-dimensional Su--Schrieffer--Heeger (SSH) tight-binding model on the half-infinite chain $\ell^2(\mathbb{N}, \mathbb{C}^2)$, including its robustness under arbitrary chiral-symmetric disorder in the hopping amplitudes.
+\end{abstract}
+
+\tableofcontents
+
+% ============================================================================
+\section{Milestone 1: Tight-Binding Model and Chiral Symmetry}
+% ============================================================================
+
+\begin{definition}[SSH Hilbert Space]\label{def:ssh_space}
+\lean{SSHBulkBoundary.SSHSpace}
+\leanok
+The single-particle Hilbert space of a half-infinite dimerized chain with two sublattices ($A, B$) per unit cell is
+\[
+  \mathcal{H} \coloneqq \ell^2(\mathbb{N}, \mathbb{C}^2)
+  = \left\{ \psi : \mathbb{N} \to \mathbb{C}^2 \;\middle|\; \sum_{n=0}^{\infty} \bigl(|\psi_A(n)|^2 + |\psi_B(n)|^2\bigr) < \infty \right\},
+\]
+equipped with the standard inner product $\langle \phi, \psi \rangle = \sum_{n=0}^\infty \bigl(\overline{\phi_A(n)}\psi_A(n) + \overline{\phi_B(n)}\psi_B(n)\bigr)$.
+\end{definition}
+
+\begin{definition}[Pauli Matrices]\label{def:pauli}
+\lean{SSHBulkBoundary.pauliX, SSHBulkBoundary.pauliY, SSHBulkBoundary.pauliZ}
+\leanok
+The Pauli matrices in $M_2(\mathbb{C})$ are
+\[
+  \sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad
+  \sigma_y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \qquad
+  \sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+\]
+\end{definition}
+
+\begin{lemma}[Pauli Algebraic Identities]\label{lem:pauli_identities}
+\lean{SSHBulkBoundary.pauliX_sq, SSHBulkBoundary.pauliY_sq, SSHBulkBoundary.pauliZ_sq, SSHBulkBoundary.pauliZ_mul_pauliX_mul_pauliZ, SSHBulkBoundary.pauliZ_mul_pauliY_mul_pauliZ}
+\uses{def:pauli}
+\leanok
+We have $\sigma_x^2 = \sigma_y^2 = \sigma_z^2 = I_2$, $\sigma_z \sigma_x \sigma_z = -\sigma_x$, and $\sigma_z \sigma_y \sigma_z = -\sigma_y$.
+\end{lemma}
+
+\begin{definition}[Disordered and Uniform SSH Hamiltonian]\label{def:ssh_hamiltonian}
+\lean{SSHBulkBoundary.disorderedHamiltonian, SSHBulkBoundary.sshHamiltonian}
+\uses{def:ssh_space}
+\leanok
+Given bounded hopping sequences $v, w : \mathbb{N} \to \mathbb{C}$ (with $\|v\|_\infty \le M_v$ and $\|w\|_\infty \le M_w$), the half-infinite SSH tight-binding Hamiltonian $H_{v,w} : \mathcal{H} \to_L \mathcal{H}$ is the bounded linear operator defined componentwise for $n \in \mathbb{N}$ by
+\[
+  (H_{v,w}\psi)_A(n) = v_n \psi_B(n) + \begin{cases} 0 & n = 0, \\ \overline{w_{n-1}}\psi_B(n-1) & n \ge 1, \end{cases}
+  \qquad
+  (H_{v,w}\psi)_B(n) = \overline{v_n}\psi_A(n) + w_n \psi_A(n+1).
+\]
+For constant intracell hopping $v \in \mathbb{C}$ and intercell hopping $w \in \mathbb{C}$, the uniform SSH Hamiltonian $H_{v,w}$ is the special case $v_n \equiv v$, $w_n \equiv w$.
+\end{definition}
+
+\begin{proposition}[Boundedness and Self-Adjointness]\label{prop:ssh_selfadjoint}
+\lean{SSHBulkBoundary.disorderedHamiltonian_isSymmetric}
+\uses{def:ssh_hamiltonian}
+\leanok
+For any bounded hopping sequences $v, w : \mathbb{N} \to \mathbb{C}$, $H_{v,w}$ is a well-defined bounded linear operator on $\mathcal{H}$ and is symmetric (self-adjoint):
+\[
+  \langle H_{v,w}\phi, \psi \rangle = \langle \phi, H_{v,w}\psi \rangle \qquad \forall \phi, \psi \in \mathcal{H}.
+\]
+\end{proposition}
+
+\begin{definition}[Chiral Symmetry Operator]\label{def:chiral_op}
+\lean{SSHBulkBoundary.chiralOp}
+\uses{def:ssh_space}
+\leanok
+The chiral (sublattice) operator $\Gamma = I \otimes \sigma_z : \mathcal{H} \to_L \mathcal{H}$ acts on each unit cell by
+\[
+  (\Gamma \psi)_A(n) = \psi_A(n), \qquad (\Gamma \psi)_B(n) = -\psi_B(n).
+\]
+\end{definition}
+
+\begin{theorem}[Chiral Symmetry and Spectral Symmetry]\label{thm:chiral_symmetry}
+\lean{SSHBulkBoundary.chiralOp_sq, SSHBulkBoundary.chiral_anticommute, SSHBulkBoundary.chiral_conjugation, SSHBulkBoundary.spectral_symmetry}
+\uses{def:ssh_hamiltonian, def:chiral_op}
+\leanok
+For arbitrary bounded hopping sequences $v, w : \mathbb{N} \to \mathbb{C}$:
+\begin{enumerate}
+  \item $\Gamma^2 = I$ and $\Gamma$ is unitary (isometric and self-adjoint).
+  \item $\Gamma H_{v,w} \Gamma = -H_{v,w}$ (equivalently, $\Gamma H_{v,w} + H_{v,w} \Gamma = 0$).
+  \item \emph{Spectral symmetry ($E \leftrightarrow -E$):} If $H_{v,w}\psi = E\psi$ with $\psi \neq 0$, then $H_{v,w}(\Gamma\psi) = -E(\Gamma\psi)$ with $\Gamma\psi \neq 0$.
+\end{enumerate}
+\end{theorem}
+
+% ============================================================================
+\section{Milestone 2: Bulk Theory and Topological Invariant (Winding Number)}
+% ============================================================================
+
+\begin{definition}[Bloch Hamiltonian and $\mathbf{d}$-Vector]\label{def:bloch_hamiltonian}
+\lean{SSHBulkBoundary.blochOffDiag, SSHBulkBoundary.dVec, SSHBulkBoundary.blochHamiltonian}
+\uses{def:pauli}
+\leanok
+For $v, w \in \mathbb{C}$ and quasimomentum $k \in \mathbb{R}$, define the off-diagonal Bloch coupling
+\[
+  h_{v,w}(k) \coloneqq v + \overline{w} e^{-ik} \in \mathbb{C}
+\]
+(which for $v, w \in \mathbb{R}$ reduces to $h_{v,w}(k) = v + w e^{-ik}$), the Bloch vector $\mathbf{d}(k) = (\operatorname{Re} h_{v,w}(k),\, -\operatorname{Im} h_{v,w}(k),\, 0) \in \mathbb{R}^3$ (for real $v, w$: $d_x(k) = v + w\cos k$, $d_y(k) = w\sin k$, $d_z(k) = 0$), and the $2 \times 2$ Bloch Hamiltonian
+\[
+  H_{v,w}(k) \coloneqq d_x(k)\sigma_x + d_y(k)\sigma_y + d_z(k)\sigma_z
+  = \begin{pmatrix} 0 & h_{v,w}(k) \\ \overline{h_{v,w}(k)} & 0 \end{pmatrix}.
+\]
+\end{definition}
+
+\begin{proposition}[Bulk Chiral Symmetry and Spectral Gap]\label{prop:spectral_gap}
+\lean{SSHBulkBoundary.blochHamiltonian_chiral, SSHBulkBoundary.blochHamiltonian_sq, SSHBulkBoundary.spectral_gap_pos}
+\uses{def:bloch_hamiltonian, lem:pauli_identities}
+\leanok
+For every $k \in \mathbb{R}$:
+\begin{enumerate}
+  \item $\sigma_z H_{v,w}(k) \sigma_z = -H_{v,w}(k)$.
+  \item $H_{v,w}(k)^2 = \|\mathbf{d}(k)\|^2 I_2 = |h_{v,w}(k)|^2 I_2$.
+  \item If $|v| \neq |w|$, then the system has an open spectral gap:
+  \[
+    \|\mathbf{d}(k)\| = |h_{v,w}(k)| \ge \bigl||v| - |w|\bigr| > 0 \qquad \forall k \in \mathbb{R}.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{definition}[Bulk Winding Number]\label{def:winding_number}
+\lean{SSHBulkBoundary.windingIntegral, SSHBulkBoundary.windingNumber}
+\uses{def:bloch_hamiltonian}
+\leanok
+For $v, w \in \mathbb{C}$, define the complex contour integral
+\[
+  W(v, w) \coloneqq -\frac{1}{2\pi i} \int_0^{2\pi} \frac{h'_{v,w}(k)}{h_{v,w}(k)}\,dk
+  = \frac{1}{2\pi i} \int_0^{2\pi} \frac{\overline{h_{v,w}}'(k)}{\overline{h_{v,w}}(k)}\,dk \in \mathbb{C}.
+\]
+For real $v, w \in \mathbb{R}$, this coincides with the winding number of $k \mapsto d_x(k) + i d_y(k) = v + w e^{ik}$ around the origin. We define the integer topological invariant $\nu(v, w) \in \mathbb{Z}$ as the integer value matching $W(v, w)$ whenever $|v| \neq |w|$ (proved below to equal $1$ for $|v| < |w|$ and $0$ for $|v| > |w|$).
+\end{definition}
+
+\begin{lemma}[Reduction to a Complex Circle Integral]\label{lem:winding_circle_integral}
+\lean{SSHBulkBoundary.star_windingIntegral_eq_circleIntegral}
+\uses{def:winding_number}
+\leanok
+For all $v, w \in \mathbb{C}$ with $|v| \neq |w|$,
+\[
+  \overline{W(v, w)} = \frac{1}{2\pi i} \oint_{z \in \mathcal{C}(\overline{v}, |w|)} \frac{dz}{z},
+\]
+where $\mathcal{C}(\overline{v}, |w|)$ is the positively oriented circle centered at $\overline{v}$ of radius $|w|$.
+\end{lemma}
+
+\begin{theorem}[Evaluation of the Winding Number]\label{thm:winding_eval}
+\lean{SSHBulkBoundary.windingIntegral_of_lt, SSHBulkBoundary.windingIntegral_of_gt, SSHBulkBoundary.windingNumber_of_lt, SSHBulkBoundary.windingNumber_of_gt}
+\uses{lem:winding_circle_integral, prop:spectral_gap}
+\leanok
+For all $v, w \in \mathbb{C}$:
+\[
+  W(v, w) = \nu(v, w) = \begin{cases}
+    1 & \text{if } |v| < |w|, \\
+    0 & \text{if } |v| > |w|.
+  \end{cases}
+\]
+\end{theorem}
+
+% ============================================================================
+\section{Milestone 3: Boundary Theory (Edge Zero Modes)}
+% ============================================================================
+
+\begin{lemma}[Kernel Recurrence Equations]\label{lem:kernel_recurrence}
+\lean{SSHBulkBoundary.mem_ker_iff}
+\uses{def:ssh_hamiltonian}
+\leanok
+A state $\psi \in \mathcal{H}$ lies in $\ker H_{v,w}$ if and only if for all $n \in \mathbb{N}$:
+\[
+  v_0 \psi_B(0) = 0, \qquad
+  v_{n+1}\psi_B(n+1) + \overline{w_n}\psi_B(n) = 0, \qquad
+  \overline{v_n}\psi_A(n) + w_n \psi_A(n+1) = 0.
+\]
+\end{lemma}
+
+\begin{definition}[Explicit Edge Zero Mode]\label{def:edge_mode}
+\lean{SSHBulkBoundary.edgeZeroMode, SSHBulkBoundary.normalizedEdgeZeroMode}
+\uses{def:ssh_space}
+\leanok
+For $|v| < |w|$, define the unnormalized edge state $\psi_0 \in \mathcal{H}$ by
+\[
+  \psi_{0,A}(n) = \left(-\frac{\overline{v}}{w}\right)^n, \qquad \psi_{0,B}(n) = 0 \qquad (n \in \mathbb{N}),
+\]
+and its normalized counterpart $\hat{\psi}_0 = \sqrt{1 - |v/w|^2}\,\psi_0$ with $\|\hat{\psi}_0\| = 1$.
+\end{definition}
+
+\begin{theorem}[Existence, Uniqueness, and Exponential Localization for $|v| < |w|$]\label{thm:edge_mode_topological}
+\lean{SSHBulkBoundary.edgeZeroMode_mem_ker, SSHBulkBoundary.edgeZeroMode_exp_decay, SSHBulkBoundary.ker_eq_span_of_lt, SSHBulkBoundary.finrank_ker_of_lt}
+\uses{lem:kernel_recurrence, def:edge_mode}
+\leanok
+Suppose $|v| < |w|$. Then:
+\begin{enumerate}
+  \item $H_{v,w}\psi_0 = 0$ and $\psi_0 \neq 0$, with $\|\hat{\psi}_0\| = 1$ and chirality $\Gamma \psi_0 = +\psi_0$.
+  \item If $v \neq 0$, the edge mode decays exponentially away from the boundary with localization length $\xi = 1 / \ln(|w|/|v|) > 0$:
+  \[
+    \|\psi_0(n)\| = e^{-n/\xi} \qquad \forall n \in \mathbb{N}.
+  \]
+  \item Every zero mode is a scalar multiple of $\psi_0$: $\ker H_{v,w} = \operatorname{span}_{\mathbb{C}}\{\psi_0\}$, hence $\dim_{\mathbb{C}}(\ker H_{v,w}) = 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Absence of Zero Modes for $|v| > |w|$]\label{thm:edge_mode_trivial}
+\lean{SSHBulkBoundary.ker_eq_bot_of_gt, SSHBulkBoundary.finrank_ker_of_gt}
+\uses{lem:kernel_recurrence}
+\leanok
+If $|v| > |w|$, then $\ker H_{v,w} = \{0\}$, and hence $\dim_{\mathbb{C}}(\ker H_{v,w}) = 0$.
+\end{theorem}
+
+% ============================================================================
+\section{Milestone 4: Bulk-Boundary Correspondence and Disorder Stability}
+% ============================================================================
+
+\begin{theorem}[Bulk-Boundary Correspondence for the 1D SSH Model]\label{thm:bulk_boundary}
+\lean{SSHBulkBoundary.bulk_boundary_correspondence, SSHBulkBoundary.bulk_boundary_correspondence_real, SSHBulkBoundary.bulk_boundary_correspondence_chiral_index}
+\uses{thm:winding_eval, thm:edge_mode_topological, thm:edge_mode_trivial}
+\leanok
+For all $v, w \in \mathbb{C}$ (in particular $v, w \in \mathbb{R}$) with $|v| \neq |w|$,
+\[
+  \dim_{\mathbb{C}}\bigl(\ker H_{v,w}\bigr) = \nu(v, w) \in \{0, 1\}.
+\]
+Moreover, every zero mode has positive chirality ($\Gamma \psi = +\psi$), so the chiral index equals the bulk winding number:
+\[
+  \dim_{\mathbb{C}}\bigl(\ker H_{v,w} \cap \ker(\Gamma - I)\bigr)
+  - \dim_{\mathbb{C}}\bigl(\ker H_{v,w} \cap \ker(\Gamma + I)\bigr)
+  = \nu(v, w).
+\]
+\end{theorem}
+
+\begin{theorem}[Exact Stability Criterion under Chiral-Symmetric Disorder]\label{thm:disorder_criterion}
+\lean{SSHBulkBoundary.disordered_ker_finrank_eq_one, SSHBulkBoundary.disordered_ker_finrank_eq_zero}
+\uses{lem:kernel_recurrence, thm:chiral_symmetry}
+\leanok
+Let $v, w : \mathbb{N} \to \mathbb{C}$ be bounded hopping sequences with $w_n \neq 0$ for all $n \in \mathbb{N}$, and define the cumulative hopping ratio
+\[
+  P_n \coloneqq \prod_{j=0}^{n-1} \left(-\frac{\overline{v_j}}{w_j}\right).
+\]
+\begin{enumerate}
+  \item If $\sum_{n=0}^\infty |P_n|^2 < \infty$ and $\lim_{k\to\infty} \prod_{j=n+1}^{n+k} |v_j/w_j| = 0$ for every $n$ (or if $v_n \neq 0$ for all $n$), then $\dim_{\mathbb{C}}(\ker H_{v,w}) = 1$, spanned by the $A$-sublattice-polarized zero mode $\psi_{0,A}(n) = P_n$, $\psi_{0,B}(n) = 0$.
+  \item If $\sum_{n=0}^\infty |P_n|^2 = \infty$ and $v_n \neq 0$ for all $n$, then $\dim_{\mathbb{C}}(\ker H_{v,w}) = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Uniform, Perturbative, and Logarithmic-Average Disorder Robustness]\label{cor:disorder_robustness}
+\lean{SSHBulkBoundary.disorder_stability_uniform, SSHBulkBoundary.disorder_stability_perturbation, SSHBulkBoundary.disorder_stability_lyapunov, SSHBulkBoundary.disorder_trivial_lyapunov}
+\uses{thm:disorder_criterion}
+\leanok
+The topological edge zero mode persists ($\dim_{\mathbb{C}}(\ker H_{v,w}) = 1$ with $\Gamma \psi_0 = +\psi_0$) under arbitrary bounded chiral-symmetric disorder $v_n, w_n$ in either of the following regimes:
+\begin{enumerate}
+  \item \emph{Uniform topological bound:} There exists $r \in [0, 1)$ such that $|v_n| \le r |w_n|$ (with $w_n \neq 0$) for all $n \in \mathbb{N}$ (in particular, under any perturbation $|v_n - v| \le \delta_v$, $|w_n - w| \le \delta_w$ with $|v| + \delta_v < |w| - \delta_w$).
+  \item \emph{Average (Lyapunov-exponent) topological bound:} $v_n, w_n \neq 0$ for all $n$, and there exist $\gamma < 0$ and $N \in \mathbb{N}$ such that
+  \[
+    \frac{1}{n} \sum_{j=0}^{n-1} \ln \left|\frac{v_j}{w_j}\right| \le \gamma < 0 \qquad \forall n \ge N.
+  \]
+\end{enumerate}
+\end{corollary}
+
+% ============================================================================
+\section{Milestone 5: Finite Open Chains and Exponential Hybridization}
+% ============================================================================
+
+\begin{definition}[Finite Open SSH Chain]\label{def:finite_chain}
+\lean{SSHBulkBoundary.FiniteSSHSpace, SSHBulkBoundary.finiteSSHOp, SSHBulkBoundary.finiteChiralOp}
+\uses{def:ssh_space}
+\leanok
+For $L \in \mathbb{N}$, let $\mathcal{H}_L = \mathbb{C}^L \otimes \mathbb{C}^2 \cong \ell^2(\operatorname{Fin} L \times \operatorname{Fin} 2)$. The finite open SSH Hamiltonian $H_L(v, w) : \mathcal{H}_L \to \mathcal{H}_L$ acts by
+\[
+  (H_L\psi)_{n,A} = v\psi_{n,B} + \mathbf{1}_{n>0}\,\overline{w}\psi_{n-1,B},
+  \qquad
+  (H_L\psi)_{n,B} = \overline{v}\psi_{n,A} + \mathbf{1}_{n+1<L}\,w\psi_{n+1,A},
+\]
+is self-adjoint, and obeys chiral symmetry $\Gamma_L H_L \Gamma_L = -H_L$ with $\Gamma_L = I_L \otimes \sigma_z$.
+\end{definition}
+
+\begin{proposition}[Finite-Chain Kernel Dichotomy]\label{prop:finite_kernel}
+\lean{SSHBulkBoundary.finite_ker_eq_bot_of_v_ne_zero, SSHBulkBoundary.finite_finrank_ker_dimerized}
+\uses{def:finite_chain}
+\leanok
+For every chain length $L \ge 1$:
+\begin{enumerate}
+  \item In the fully dimerized limit ($v = 0$, $w \neq 0$), $\dim_{\mathbb{C}}(\ker H_L) = 2$, spanned by the strictly localized left ($n=0, A$) and right ($n=L-1, B$) zero modes.
+  \item Whenever $v \neq 0$, $\ker H_L = \{0\}$: no exact zero-energy state exists on any finite open chain, forcing hybridization of the two boundary modes.
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}[Exact Hybridization Coupling and Exponential Splitting]\label{thm:finite_hybridization}
+\lean{SSHBulkBoundary.norm_apply_leftEdgeMode, SSHBulkBoundary.norm_hybridization_coupling, SSHBulkBoundary.exists_hybridized_eigenpair_exp_small}
+\uses{def:finite_chain, prop:finite_kernel, thm:edge_mode_topological}
+\leanok
+Suppose $L \ge 1$ and $0 < |v| < |w|$, with localization length $\xi = 1/\ln(|w|/|v|)$.
+\begin{enumerate}
+  \item The normalized truncated left and right edge modes $\hat\psi_L, \hat\psi_R \in \mathcal{H}_L$ are orthogonal and have exact hybridization matrix element
+  \[
+    \bigl|\langle \hat\psi_R, H_L \hat\psi_L \rangle\bigr|
+    = \frac{|w|\bigl(1 - |v/w|^2\bigr)}{1 - |v/w|^{2L}} \left|\frac{v}{w}\right|^L
+    = \frac{|w|\bigl(1 - |v/w|^2\bigr)}{1 - |v/w|^{2L}}\, e^{-L/\xi}.
+  \]
+  \item By the finite-dimensional spectral theorem and chiral symmetry, $H_L(v, w)$ possesses an exact pair of orthogonal nonzero eigenstates $\phi_+, \phi_- = \Gamma_L \phi_+$ with $H_L \phi_\pm = \pm E_0 \phi_\pm$ and strictly nonzero exponentially small energy splitting
+  \[
+    0 < E_0 \le |w| \left|\frac{v}{w}\right|^L = |w|\, e^{-L/\xi}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Trivial-Phase Finite-Chain Spectral Gap]\label{thm:finite_trivial_gap}
+\lean{SSHBulkBoundary.finite_trivial_norm_ge, SSHBulkBoundary.finite_trivial_spectral_gap}
+\uses{def:finite_chain}
+\leanok
+For all $L \in \mathbb{N}$ and $|v| > |w|$, every vector $\psi \in \mathcal{H}_L$ satisfies
+$(|v| - |w|)\|\psi\| \le \|H_L \psi\|$. In particular, every eigenvalue $E$ of $H_L$ satisfies $|E| \ge |v| - |w| > 0$, proving the complete absence of mid-gap states in the trivial phase for arbitrary $L$.
+\end{theorem}
+
+\end{document}
