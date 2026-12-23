@@ -2,16 +2,18 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
 \usepackage{hyperref}
 \usepackage{geometry}
 \geometry{margin=2.5cm}
+\emergencystretch=2em
 
 % Blueprint compatibility macros (compatible with leanblueprint / plastex)
-\providecommand{\lean}[1]{\par\noindent\texttt{\small [Lean: \detokenize{#1}]}\par}
+\providecommand{\lean}[1]{\mbox{}\par\noindent\begin{minipage}{\linewidth}\raggedright\footnotesize\textup{\textbf{[Lean:}\ \nolinkurl{#1}\textbf{]}}\end{minipage}\par\smallskip}
 \providecommand{\leanok}{}
-\providecommand{\uses}[1]{\par\noindent\textit{\small Uses: \detokenize{#1}}\par}
+\providecommand{\uses}[1]{\par\noindent\begin{minipage}{\linewidth}\raggedright\footnotesize\textit{Uses: \nolinkurl{#1}}\end{minipage}\par\smallskip}
 
 \newtheorem{definition}{Definition}[section]
 \newtheorem{lemma}[definition]{Lemma}
@@ -21,14 +23,14 @@
 \newtheorem{remark}[definition]{Remark}
 
 \title{\textbf{Formal Verification of the Bulk-Boundary Correspondence\\in the 1D Su--Schrieffer--Heeger (SSH) Model in Lean 4}}
-\author{Blueprint \& Dependency Graph for \texttt{SSHBulkBoundary} (Physlib-Ready)}
+\author{Nimo Liu --- Blueprint \& Dependency Graph for \texttt{SSHBulkBoundary} (Physlib-Ready)}
 \date{\today}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-This blueprint specifies the complete formalization in Lean~4 (built on Mathlib4, targeting integration into \texttt{leanprover-community/physlib}) of the bulk-boundary correspondence for the one-dimensional Su--Schrieffer--Heeger (SSH) tight-binding model on the half-infinite chain $\ell^2(\mathbb{N}, \mathbb{C}^2)$, including its robustness under arbitrary chiral-symmetric disorder in the hopping amplitudes.
+This blueprint specifies the complete AI-assisted formalization in Lean~4 (built on Mathlib4 \texttt{v4.37.1} with Gemini Neon at High effort, targeting integration into \texttt{leanprover-community/physlib}) of the bulk-boundary correspondence for the one-dimensional Su--Schrieffer--Heeger (SSH) tight-binding model on the half-infinite chain $\ell^2(\mathbb{N}, \mathbb{C}^2)$, its robustness under arbitrary chiral-symmetric disorder in the hopping amplitudes, and exponential edge-state hybridization on finite open chains $\mathbb{C}^L \otimes \mathbb{C}^2$.
 \end{abstract}
 
 \tableofcontents
@@ -123,7 +125,11 @@ For $v, w \in \mathbb{C}$ and quasimomentum $k \in \mathbb{R}$, define the off-d
 \[
   h_{v,w}(k) \coloneqq v + \overline{w} e^{-ik} \in \mathbb{C}
 \]
-(which for $v, w \in \mathbb{R}$ reduces to $h_{v,w}(k) = v + w e^{-ik}$), the Bloch vector $\mathbf{d}(k) = (\operatorname{Re} h_{v,w}(k),\, -\operatorname{Im} h_{v,w}(k),\, 0) \in \mathbb{R}^3$ (for real $v, w$: $d_x(k) = v + w\cos k$, $d_y(k) = w\sin k$, $d_z(k) = 0$), and the $2 \times 2$ Bloch Hamiltonian
+(which for $v, w \in \mathbb{R}$ reduces to $h_{v,w}(k) = v + w e^{-ik}$), the Bloch vector
+\[
+  \mathbf{d}(k) = \bigl(\operatorname{Re} h_{v,w}(k),\, -\operatorname{Im} h_{v,w}(k),\, 0\bigr) \in \mathbb{R}^3
+\]
+(for real $v, w$: $d_x(k) = v + w\cos k$, $d_y(k) = w\sin k$, $d_z(k) = 0$), and the $2 \times 2$ Bloch Hamiltonian
 \[
   H_{v,w}(k) \coloneqq d_x(k)\sigma_x + d_y(k)\sigma_y + d_z(k)\sigma_z
   = \begin{pmatrix} 0 & h_{v,w}(k) \\ \overline{h_{v,w}(k)} & 0 \end{pmatrix}.
