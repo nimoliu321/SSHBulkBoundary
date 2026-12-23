@@ -12,7 +12,7 @@ This repository is engineered for frictionless upstream integration into **`lean
 
 ```
 PhyslibAlpha/CondensedMatter/Topology/SSH/   (later promotable to Physlib/CondensedMatter/Topology/SSH/)
-├── Basic.lean           -- SSHSpace, Pauli matrices, disordered/uniform H, self-adjointness, chiral symmetry, l² gap
+├── Basic.lean           -- SSHSpace, Pauli matrices, disordered/uniform H, self-adjointness, chiral symmetry, uniform l² bounds
 ├── Bulk.lean            -- Bloch Hamiltonian H(k), plane-wave relation, matrix gap, Cauchy winding number ν ∈ {0, 1}
 ├── Boundary.lean        -- Kernel recurrences, explicit edge zero mode, decay length ξ, dim ker H ∈ {0, 1}
 ├── BulkBoundary.lean    -- Bulk-boundary correspondence, chiral index, uniform & Lyapunov disorder stability
@@ -27,7 +27,7 @@ PhyslibAlpha/CondensedMatter/Topology/SSH/   (later promotable to Physlib/Conden
 >
 > ### Summary
 > Adds a verified 1D Su–Schrieffer–Heeger (SSH) topological insulator module under `PhyslibAlpha/CondensedMatter/Topology/SSH/` (AI-assisted formalization using Gemini Neon at High effort, fully kernel-checked):
-> - Boundedness, self-adjointness, chiral symmetry $\Gamma H \Gamma = -H$, spectral symmetry ($E \leftrightarrow -E$), and $\ell^2$ operator gap bounds on $\ell^2(\mathbb{N}, \mathbb{C}^2)$ for arbitrary bounded complex site-dependent hoppings $v_n, w_n$.
+> - Boundedness, self-adjointness, chiral symmetry $\Gamma H \Gamma = -H$, and spectral symmetry ($E \leftrightarrow -E$) on $\ell^2(\mathbb{N}, \mathbb{C}^2)$ for arbitrary bounded complex site-dependent hoppings $v_n, w_n$, plus $\ell^2$ operator norm lower bounds for uniform hoppings.
 > - Bulk Bloch Hamiltonian $H(k) = \mathbf{d}(k)\cdot\boldsymbol{\sigma}$, real-space plane-wave relation, open bulk matrix gap for $|v| \neq |w|$, and non-circular Cauchy-integral evaluation of the winding number $\nu(v, w) \in \{0, 1\}$.
 > - Exact boundary zero-mode classification ($\dim_{\mathbb{C}} \ker H_{v,w} = \nu(v, w)$) and chiral index theorem.
 > - Exact $\ell^2$ disorder criterion (under $\psi_B \equiv 0$, e.g. $v_n \neq 0$), uniform/perturbative stability, Lyapunov-average topological stability ($\frac{1}{n}\sum_{j<n} \ln |v_j/w_j| \le \gamma < 0$), and a machine-verified $v_0 = 0$ counterexample demonstrating sharpness.

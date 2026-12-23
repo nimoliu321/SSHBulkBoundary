@@ -10,7 +10,7 @@ Complete, machine-verified, AI-assisted formalization in **Lean 4 (`v4.37.1`, al
 
 | Path | Description |
 | :--- | :--- |
-| `SSHBulkBoundary/Basic.lean` | **Milestone 1:** $\ell^2(\mathbb{N}, \mathbb{C}^2)$ Hilbert space, Pauli matrices, boundedness & self-adjointness of $H_{v,w}$ (uniform & disordered), chiral operator $\Gamma = I \otimes \sigma_z$, $\Gamma H \Gamma = -H$, spectral symmetry ($E \leftrightarrow -E$), and infinite-dimensional $\ell^2$ operator gap bounds. |
+| `SSHBulkBoundary/Basic.lean` | **Milestone 1:** $\ell^2(\mathbb{N}, \mathbb{C}^2)$ Hilbert space, Pauli matrices, boundedness & self-adjointness of $H_{v,w}$ (uniform & disordered), chiral operator $\Gamma = I \otimes \sigma_z$, $\Gamma H \Gamma = -H$, spectral symmetry ($E \leftrightarrow -E$), and infinite-dimensional $\ell^2$ operator norm lower bounds (uniform hoppings). |
 | `SSHBulkBoundary/Bulk.lean` | **Milestone 2:** Bulk Bloch Hamiltonian $H(k) = \mathbf{d}(k)\cdot\boldsymbol{\sigma}$, real-space Bloch plane-wave relation, open bulk matrix gap for $\|v\| \neq \|w\|$, and non-circular Cauchy-integral evaluation of the winding number $\nu(v, w) \in \{0, 1\}$. |
 | `SSHBulkBoundary/Boundary.lean` | **Milestone 3:** Kernel recurrence equations, explicit normalized edge zero mode with localization length $\xi = 1/\ln(\|w\|/\|v\|)$, uniqueness ($\dim\ker H = 1$) for $\|v\| < \|w\|$, and absence ($\ker H = \bot$) for $\|v\| > \|w\|$. |
 | `SSHBulkBoundary/BulkBoundary.lean` | **Milestone 4:** Bulk-boundary correspondence ($\dim_{\mathbb{C}} \ker H_{v,w} = \nu(v, w)$), chiral index theorem, exact $\ell^2$ disorder criterion (under $\psi_B \equiv 0$, e.g. $v_n \neq 0$), uniform/perturbative stability, and Lyapunov-average disorder robustness. |
