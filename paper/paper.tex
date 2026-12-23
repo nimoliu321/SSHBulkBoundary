@@ -7,6 +7,7 @@
 \usepackage{mathtools}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{tabularx}
 \usepackage{listings}
 \usepackage{xcolor}
 \usepackage{hyperref}
@@ -93,7 +94,7 @@
 \newcommand{\ket}[1]{\lvert #1 \rangle}
 \newcommand{\bra}[1]{\langle #1 \rvert}
 \newcommand{\braket}[2]{\langle #1, #2 \rangle}
-\newcommand{\leanid}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\leanid}[1]{{\footnotesize\nolinkurl{#1}}}
 
 \title{\textbf{Machine-Checked Bulk-Boundary Correspondence,\\Disorder Stability, and Finite-Size Hybridization\\for the 1D Su--Schrieffer--Heeger Model in Lean~4}}
 
@@ -106,7 +107,7 @@
 \maketitle
 
 \begin{abstract}
-We present a complete, machine-checked formalization in Lean~4 (built on Mathlib4 \texttt{v4.37.1}, aligned with \texttt{leanprover-community/physlib}) of the topological phase structure and bulk-boundary correspondence of the one-dimensional Su--Schrieffer--Heeger (SSH) tight-binding model. While quantum information theory has recently attracted substantial formalization activity in interactive theorem provers, topological condensed matter physics has remained largely unverified. Our library, \texttt{SSHBulkBoundary} ($\approx 2{,}425$ lines of Lean~4, 138 proved lemmas and theorems, zero \texttt{sorry}s, and relying solely on the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), establishes five core results: (1)~boundedness, self-adjointness, chiral symmetry $\Gamma H \Gamma = -H$, and spectral symmetry ($E \leftrightarrow -E$) of the half-infinite SSH Hamiltonian on $\ell^2(\N, \C^2)$ with arbitrary bounded complex site-dependent hoppings; (2)~existence of an open bulk spectral gap for $\lvert v\rvert \neq \lvert w\rvert$ and a non-circular complex-analytic evaluation of the contour-integral winding number $\nu(v, w) \in \{0, 1\}$ via Mathlib's Cauchy integral formula and Cauchy--Goursat theorem; (3)~exact classification of boundary zero modes on $\ell^2(\N, \C^2)$, yielding the bulk-boundary correspondence $\dim_{\C}(\ker H_{v,w}) = \nu(v, w)$ and its chiral-index refinement; (4)~exact, uniform, perturbative, and logarithmic-average (Lyapunov-exponent) stability of the edge zero mode under arbitrary bounded chiral-symmetric disorder; and (5)~for finite open chains of length $L$, the kernel dichotomy ($\dim \ker H_L = 2$ at $v = 0$ vs.\ $\ker H_L = \{0\}$ for $v \neq 0$), the exact hybridization coupling $\lvert\braket{\hat\psi_R}{H_L \hat\psi_L}\rvert$, a spectral-theorem proof of an exact chiral eigenpair $\pm E_0$ with $0 < E_0 \le \lvert w\rvert e^{-L/\xi}$, and a uniform trivial-phase gap $\lvert E\rvert \ge \lvert v\rvert - \lvert w\rvert$ excluding mid-gap states for all $L$.
+We present a complete, machine-checked formalization in Lean~4 (built on Mathlib4 \texttt{v4.37.1}, aligned with \texttt{leanprover-community/physlib}) of the topological phase structure and bulk-boundary correspondence of the one-dimensional Su--Schrieffer--Heeger (SSH) tight-binding model. While quantum information theory has recently attracted substantial formalization activity in interactive theorem provers, topological condensed matter physics has remained largely unverified. Our library, \texttt{SSHBulkBoundary} ($\approx 2{,}495$ lines of Lean~4, 138 proved lemmas and theorems, zero \texttt{sorry}s, and relying solely on the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), establishes five core results: (1)~boundedness, self-adjointness, chiral symmetry $\Gamma H \Gamma = -H$, and spectral symmetry ($E \leftrightarrow -E$) of the half-infinite SSH Hamiltonian on $\ell^2(\N, \C^2)$ with arbitrary bounded complex site-dependent hoppings; (2)~existence of an open bulk spectral gap for $\lvert v\rvert \neq \lvert w\rvert$ and a non-circular complex-analytic evaluation of the contour-integral winding number $\nu(v, w) \in \{0, 1\}$ via Mathlib's Cauchy integral formula and Cauchy--Goursat theorem; (3)~exact classification of boundary zero modes on $\ell^2(\N, \C^2)$, yielding the bulk-boundary correspondence $\dim_{\C}(\ker H_{v,w}) = \nu(v, w)$ and its chiral-index refinement; (4)~exact, uniform, perturbative, and logarithmic-average (Lyapunov-exponent) stability of the edge zero mode under arbitrary bounded chiral-symmetric disorder; and (5)~for finite open chains of length $L$, the kernel dichotomy ($\dim \ker H_L = 2$ at $v = 0$ vs.\ $\ker H_L = \{0\}$ for $v \neq 0$), the exact hybridization coupling $\lvert\braket{\hat\psi_R}{H_L \hat\psi_L}\rvert$, a spectral-theorem proof of an exact chiral eigenpair $\pm E_0$ with $0 < E_0 \le \lvert w\rvert e^{-L/\xi}$, and a uniform trivial-phase gap $\lvert E\rvert \ge \lvert v\rvert - \lvert w\rvert$ excluding mid-gap states for all $L$.
 \end{abstract}
 
 \noindent\textbf{Keywords:} Interactive Theorem Proving, Lean~4, Mathlib4, Physlib, Topological Insulators, Su--Schrieffer--Heeger Model, Bulk-Boundary Correspondence, Chiral Symmetry, Disorder Stability.
@@ -142,22 +143,23 @@ Table~\ref{tab:modules} summarizes the module architecture and verified codebase
 
 \begin{table}[t]
 \centering
+\small
 \caption{Structure and verification metrics of the \texttt{SSHBulkBoundary} Lean~4 library (Lean/Mathlib \texttt{v4.37.1}, 0~\texttt{sorry}s, 0~custom axioms).}
 \label{tab:modules}
-\begin{tabular}{@{}lrrrl@{}}
+\begin{tabularx}{\textwidth}{@{}lrrr>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Module} & \textbf{LOC} & \textbf{Defs} & \textbf{Lemmas/Thms} & \textbf{Core Formalized Content} \\
+\textbf{Module} & \textbf{LOC} & \textbf{Defs} & \textbf{Thms} & \textbf{Core Formalized Content} \\
 \midrule
-\texttt{Basic.lean}        & 618 & 16 & 46 & $\ell^2(\N,\C^2)$, Pauli matrices, $H_{v,w}$, self-adjointness, $\Gamma H\Gamma = -H$ \\
-\texttt{Bulk.lean}         & 327 &  6 & 24 & $H(k)=\mathbf{d}(k)\cdot\boldsymbol{\sigma}$, bulk gap, Cauchy-integral $\nu(v,w)\in\{0,1\}$ \\
-\texttt{Boundary.lean}     & 357 &  4 & 22 & Kernel recurrences, $\ket{\hat\psi_0}$, decay $\xi$, $\dim\ker H \in \{0,1\}$ \\
-\texttt{BulkBoundary.lean} & 355 &  1 & 17 & Bulk-boundary, chiral index, uniform/Lyapunov disorder stability \\
-\texttt{FiniteChain.lean}  & 763 &  8 & 29 & Open chain $H_L$, exact coupling, $0 < E_0 \le \lvert w\rvert e^{-L/\xi}$, trivial gap \\
-\texttt{SSHBulkBoundary.lean} & 5 &  0 &  0 & Root umbrella import \\
+\texttt{Basic.lean}           & 630 & 16 & 46 & $\ell^2(\N,\C^2)$, Pauli matrices, $H_{v,w}$, self-adjointness, $\Gamma H\Gamma = -H$ \\
+\texttt{Bulk.lean}            & 330 &  6 & 24 & $H(k)=\mathbf{d}(k)\cdot\boldsymbol{\sigma}$, bulk gap, Cauchy-integral $\nu(v,w)\in\{0,1\}$ \\
+\texttt{Boundary.lean}        & 369 &  4 & 22 & Kernel recurrences, $\ket{\hat\psi_0}$, decay length $\xi$, $\dim\ker H \in \{0,1\}$ \\
+\texttt{BulkBoundary.lean}    & 369 &  1 & 17 & Bulk-boundary correspondence, chiral index, uniform \& Lyapunov disorder stability \\
+\texttt{FiniteChain.lean}     & 792 &  8 & 29 & Open chain $H_L$, exact coupling, $0 < E_0 \le \lvert w\rvert e^{-L/\xi}$, trivial gap \\
+\texttt{SSHBulkBoundary.lean} &   5 &  0 &  0 & Root umbrella import \\
 \midrule
-\textbf{Total}             & \textbf{2,425} & \textbf{35} & \textbf{138} & \textbf{Complete \texttt{lake build} \& axiom audit passing} \\
+\textbf{Total}                & \textbf{2,495} & \textbf{35} & \textbf{138} & \textbf{Complete \texttt{lake build} \& axiom audit passing} \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 % ============================================================================
@@ -225,7 +227,7 @@ Let $\Gamma : \Hspace \to_L \Hspace$ (\leanid{chiralOp}) be the sublattice opera
 \end{theorem}
 
 \begin{proof}[Proof sketch in Lean~4]
-Self-adjointness expands $\braket{H_{v,w}\phi}{\psi}$ via \texttt{lp.inner\_eq\_tsum} into four complex series; absolute summability of each product follows from the AM--GM inequality $\lvert a_n b_n\rvert \le \frac{1}{2}(\lvert a_n\rvert^2 + \lvert b_n\rvert^2)$ and uniform boundedness of $v_n, w_n$. Applying \texttt{Summable.tsum\_eq\_zero\_add} aligns the shifted intercell sums. Chiral anticommutation holds sitewise because $H_{v,w}$ connects exclusively $A$-sites to $B$-sites.
+Self-adjointness expands $\braket{H_{v,w}\phi}{\psi}$ via \texttt{lp.inner\_eq\_tsum} into four complex series; absolute summability of each product follows from the AM--GM inequality $\lvert a_n b_n\rvert \le \frac{1}{2}(\lvert a_n\rvert^2 + \lvert b_n\rvert^2)$ and uniform boundedness of $v_n, w_n$. Applying \leanid{Summable.tsum_eq_zero_add} aligns the shifted intercell sums. Chiral anticommutation holds sitewise because $H_{v,w}$ connects exclusively $A$-sites to $B$-sites.
 \end{proof}
 
 % ============================================================================
@@ -270,7 +272,7 @@ Let $v, w \in \C$.
   \[
     \overline{W(v, w)} = \frac{1}{2\pi i} \oint_{z \in \mathcal{C}(\overline{v}, \lvert w\rvert)} \frac{dz}{z}.
   \]
-  \item \emph{Phase evaluation (\leanid{windingIntegral_of_lt}, \leanid{windingIntegral_of_gt}, \leanid{windingNumber_of_lt}, \leanid{windingNumber_of_gt}):}
+  \item \emph{Phase evaluation} (\leanid{windingIntegral_of_lt}, \leanid{windingIntegral_of_gt}, \leanid{windingNumber_of_lt}, \leanid{windingNumber_of_gt}):
   \[
     W(v, w) = \nu(v, w) = \begin{cases}
       1 & \text{if } \lvert v\rvert < \lvert w\rvert \quad\text{(topological phase)}, \\
