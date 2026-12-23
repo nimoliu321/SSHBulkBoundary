@@ -10,6 +10,7 @@ repository-code: "https://github.com/nimoliu321/SSHBulkBoundary"
 url: "https://github.com/nimoliu321/SSHBulkBoundary"
 license: Apache-2.0
 version: "1.0.0"
+doi: "10.5281/zenodo.25578140"
 date-released: "2026-12-23"
 keywords:
   - "Lean 4"

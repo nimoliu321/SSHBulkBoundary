@@ -1,6 +1,7 @@
 # SSHBulkBoundary: Machine-Checked Bulk-Boundary Correspondence for the 1D SSH Model in Lean 4
 
 [![Lean 4 CI & Axiom Audit](https://github.com/nimoliu321/SSHBulkBoundary/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/nimoliu321/SSHBulkBoundary/actions/workflows/lean_action_ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25578140.svg)](https://doi.org/10.5281/zenodo.25578140)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 Complete, machine-verified, AI-assisted formalization in **Lean 4 (`v4.37.1`, aligned with `leanprover-community/physlib`)** of the topological phase structure, bulk-boundary correspondence, chiral-symmetric disorder stability, and finite-chain exponential hybridization of the 1D Su–Schrieffer–Heeger (SSH) tight-binding model.
