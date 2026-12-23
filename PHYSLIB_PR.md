@@ -36,7 +36,7 @@ PhyslibAlpha/CondensedMatter/Topology/SSH/   (later promotable to Physlib/Conden
 > ### Verification
 > - `lake build` succeeds with 0 errors and 0 `sorry`s (2,902 LOC; 156 public / 181 total lemmas & theorems).
 > - Programmatic axiom audit (`scripts/axiom_audit.lean`) passes on all **36 headline theorems**: depends only on `[propext, Classical.choice, Quot.sound]`.
-> - Archival Zenodo DOI: `10.5281/zenodo.25578140`.
+> - Archival Zenodo DOI: `10.5281/zenodo.25578139`.
 
 ## 4. Upstream Steps Before Opening the PR
 1. Fork `https://github.com/leanprover-community/physlib` and copy `SSHBulkBoundary/*.lean` into `PhyslibAlpha/CondensedMatter/Topology/SSH/` (updating the namespace `SSHBulkBoundary` → `PhyslibAlpha.CondensedMatter.Topology.SSH` and imports).

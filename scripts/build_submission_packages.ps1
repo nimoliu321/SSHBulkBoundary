@@ -8,8 +8,8 @@ $paperTex = Get-Content -Raw -Encoding UTF8 "paper\paper.tex"
 $anonTex = $paperTex `
   -replace '\\textit\{Nimo Liu\}\\thanks\{(?:[^{}]|\{[^{}]*\})*\}', '\textit{Anonymous Author(s)}\thanks{Double-blind review version.}' `
   -replace 'https://github\.com/nimoliu321/SSHBulkBoundary', 'https://anonymous.4open.science/r/SSHBulkBoundary-XXXX' `
-  -replace 'https://doi\.org/10\.5281/zenodo\.25578140', 'https://doi.org/10.5281/zenodo.XXXXXXX' `
-  -replace '10\.5281/zenodo\.25578140', '10.5281/zenodo.XXXXXXX' `
+  -replace 'https://doi\.org/10\.5281/zenodo\.\d+', 'https://doi.org/10.5281/zenodo.XXXXXXX' `
+  -replace '10\.5281/zenodo\.\d+', '10.5281/zenodo.XXXXXXX' `
   -replace 'Nimo Liu', 'Anonymous Author(s)' `
   -replace 'nimoliu321', 'anonymous'
 [System.IO.File]::WriteAllText((Join-Path (Get-Location) "paper\paper_anonymous.tex"), $anonTex, [System.Text.UTF8Encoding]::new($false))
@@ -48,7 +48,7 @@ if (Test-Path "paper\paper_anonymous.pdf") {
 
 # Sanity check: ensure zero personal identifiers leaked into anonymized artifact
 $leaks = Get-ChildItem -Path $anonDir -Recurse -File -Include *.lean,*.tex,*.md,*.toml,*.json,*.bib |
-  Select-String -Pattern "Nimo|nimoliu321|nimoliu|25578140"
+  Select-String -Pattern "Nimo|nimoliu321|nimoliu|25578139|25578140"
 if ($leaks) {
   Write-Error "ANONYMIZATION LEAK DETECTED:`n$($leaks | Out-String)"
   exit 1
